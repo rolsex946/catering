@@ -1,0 +1,1477 @@
+/* ==========================================
+   THE FRIENDS CATERER - MAIN SCRIPT
+   ========================================== */
+
+(function () {
+  "use strict";
+
+  /* ---- DOM References ---- */
+  const preloader = document.getElementById("preloader");
+  const header = document.getElementById("header");
+  const menuToggle = document.getElementById("menuToggle");
+  const mobileMenu = document.getElementById("mobileMenu");
+  const mainContent = document.getElementById("mainContent");
+  const backToTop = document.getElementById("backToTop");
+  const cursor = document.getElementById("cursor");
+  const cursorDot = cursor ? cursor.querySelector(".cursor__dot") : null;
+  const cursorOutline = cursor
+    ? cursor.querySelector(".cursor__outline")
+    : null;
+  const bookingPopup = document.getElementById("bookingPopup");
+  const bookingPopupOverlay = document.getElementById("bookingPopupOverlay");
+  const openBookingPopup = document.getElementById("openBookingPopup");
+  const closeBookingPopup = document.getElementById("closeBookingPopup");
+  const popupBookingForm = document.getElementById("popupBookingForm");
+  const bookingForm = document.getElementById("bookingForm");
+  const contactForm = document.getElementById("contactForm");
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImg = document.getElementById("lightboxImg");
+  const lightboxClose = document.getElementById("lightboxClose");
+  const lightboxPrev = document.getElementById("lightboxPrev");
+  const lightboxNext = document.getElementById("lightboxNext");
+  const lightboxCounter = document.getElementById("lightboxCounter");
+  const menuGrid = document.getElementById("menuGrid");
+  const galleryGrid = document.getElementById("galleryGrid");
+
+  /* ---- State ---- */
+  let currentPage = "home";
+  let isTransitioning = false;
+  let lightboxImages = [];
+  let lightboxIndex = 0;
+  let mouseX = 0,
+    mouseY = 0;
+  let cursorX = 0,
+    cursorY = 0;
+
+  /* ---- Preloader ---- */
+  function hidePreloader() {
+    setTimeout(function () {
+      preloader.classList.add("hidden");
+      document.body.classList.add("page-transitioning");
+      setTimeout(function () {
+        document.body.classList.remove("page-transitioning");
+        const hero = document.querySelector(".hero");
+        if (hero) hero.classList.add("hero--loaded");
+        initRevealAnimations();
+      }, 300);
+    }, 2200);
+  }
+
+  if (preloader) {
+    if (document.readyState === "complete") {
+      hidePreloader();
+    } else {
+      window.addEventListener("load", hidePreloader);
+    }
+  }
+
+  /* ---- Custom Cursor ---- */
+  function initCursor() {
+    if (
+      !cursor ||
+      window.matchMedia("(pointer: coarse)").matches ||
+      window.innerWidth < 1024
+    )
+      return;
+
+    document.addEventListener("mousemove", function (e) {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+    });
+
+    function animateCursor() {
+      cursorX += (mouseX - cursorX) * 0.15;
+      cursorY += (mouseY - cursorY) * 0.15;
+      if (cursorDot) {
+        cursorDot.style.left = mouseX + "px";
+        cursorDot.style.top = mouseY + "px";
+      }
+      if (cursorOutline) {
+        cursorOutline.style.left = cursorX + "px";
+        cursorOutline.style.top = cursorY + "px";
+      }
+      requestAnimationFrame(animateCursor);
+    }
+    animateCursor();
+
+    document
+      .querySelectorAll("a, button, .gallery-item, .magnetic-btn")
+      .forEach(function (el) {
+        el.addEventListener("mouseenter", function () {
+          cursor.classList.add("cursor--hover");
+        });
+        el.addEventListener("mouseleave", function () {
+          cursor.classList.remove("cursor--hover");
+        });
+      });
+
+    document.addEventListener("mousedown", function () {
+      cursor.classList.add("cursor--click");
+    });
+    document.addEventListener("mouseup", function () {
+      cursor.classList.remove("cursor--click");
+    });
+  }
+
+  /* ---- Header Scroll ---- */
+  function handleHeaderScroll() {
+    var scrollY = window.scrollY;
+    if (scrollY > 50) {
+      header.classList.add("header--scrolled");
+    } else {
+      header.classList.remove("header--scrolled");
+    }
+
+    /* Dark header on hero pages when not scrolled */
+    var activePage = document.querySelector(".page--active");
+    if (activePage) {
+      var pageId = activePage.getAttribute("data-page");
+      if (pageId === "home") {
+        if (scrollY < window.innerHeight - 100) {
+          header.classList.add("header--dark");
+        } else {
+          header.classList.remove("header--dark");
+        }
+      } else if (activePage.querySelector(".page-hero")) {
+        if (scrollY < 200) {
+          header.classList.add("header--dark");
+        } else {
+          header.classList.remove("header--dark");
+        }
+      } else {
+        header.classList.remove("header--dark");
+      }
+    }
+
+    /* Back to top visibility */
+    if (scrollY > 400) {
+      backToTop.classList.add("visible");
+    } else {
+      backToTop.classList.remove("visible");
+    }
+  }
+
+  window.addEventListener("scroll", handleHeaderScroll, { passive: true });
+  handleHeaderScroll();
+
+  /* ---- Mobile Menu ---- */
+  if (menuToggle && mobileMenu) {
+    menuToggle.addEventListener("click", function () {
+      menuToggle.classList.toggle("active");
+      mobileMenu.classList.toggle("active");
+      document.body.classList.toggle("menu-open");
+    });
+
+    mobileMenu
+      .querySelector(".mobile-menu__bg")
+      .addEventListener("click", function () {
+        closeMobileMenu();
+      });
+  }
+
+  function closeMobileMenu() {
+    if (menuToggle) menuToggle.classList.remove("active");
+    if (mobileMenu) mobileMenu.classList.remove("active");
+    document.body.classList.remove("menu-open");
+  }
+
+  /* ---- SPA Navigation ---- */
+  function navigateTo(pageId) {
+    if (isTransitioning) return;
+    if (pageId === currentPage) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+
+    isTransitioning = true;
+    closeMobileMenu();
+    closeBookingPopupFn();
+
+    var currentEl = document.querySelector(".page--active");
+    var targetEl = document.getElementById(pageId);
+
+    if (!targetEl) {
+      isTransitioning = false;
+      return;
+    }
+
+    /* Transition out */
+    document.body.classList.add("page-transitioning");
+
+    setTimeout(function () {
+      if (currentEl) currentEl.classList.remove("page--active");
+      targetEl.classList.add("page--active");
+      currentPage = pageId;
+
+      /* Update URL */
+      history.pushState({ page: pageId }, "", "#" + pageId);
+
+      /* Update nav active states */
+      updateNavActiveStates(pageId);
+
+      /* Scroll to top */
+      window.scrollTo({ top: 0 });
+
+      /* Handle header dark mode */
+      handleHeaderScroll();
+
+      /* Transition in */
+      setTimeout(function () {
+        document.body.classList.remove("page-transitioning");
+        initRevealAnimations();
+        initCounters();
+        isTransitioning = false;
+      }, 300);
+    }, 400);
+  }
+
+  function updateNavActiveStates(pageId) {
+    /* Desktop nav */
+    document.querySelectorAll(".header__nav-link").forEach(function (link) {
+      link.classList.remove("active");
+      var nav = link.getAttribute("data-nav");
+      if (nav === pageId) link.classList.add("active");
+    });
+
+    /* Mobile nav */
+    document.querySelectorAll(".mobile-menu__link").forEach(function (link) {
+      link.classList.remove("active");
+      var nav = link.getAttribute("data-nav");
+      if (nav === pageId) link.classList.add("active");
+    });
+  }
+
+  /* Bind all navigation links */
+  document.querySelectorAll("[data-nav]").forEach(function (el) {
+    el.addEventListener("click", function (e) {
+      e.preventDefault();
+      var target = this.getAttribute("data-nav");
+      if (target) navigateTo(target);
+    });
+  });
+
+  /* Handle browser back/forward */
+  window.addEventListener("popstate", function (e) {
+    if (e.state && e.state.page) {
+      var currentEl = document.querySelector(".page--active");
+      var targetEl = document.getElementById(e.state.page);
+      if (currentEl && targetEl) {
+        currentEl.classList.remove("page--active");
+        targetEl.classList.add("page--active");
+        currentPage = e.state.page;
+        updateNavActiveStates(e.state.page);
+        handleHeaderScroll();
+        window.scrollTo({ top: 0 });
+        initRevealAnimations();
+      }
+    }
+  });
+
+  /* Initialize history state */
+  history.replaceState({ page: "home" }, "", "#home");
+
+  /* ---- Back to Top ---- */
+  if (backToTop) {
+    backToTop.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+
+  /* ---- Booking Popup ---- */
+  function openBookingPopupFn() {
+    if (bookingPopup) {
+      bookingPopup.classList.add("active");
+      document.body.classList.add("menu-open");
+    }
+  }
+
+  function closeBookingPopupFn() {
+    if (bookingPopup) {
+      bookingPopup.classList.remove("active");
+      document.body.classList.remove("menu-open");
+    }
+  }
+
+  if (openBookingPopup) {
+    openBookingPopup.addEventListener("click", openBookingPopupFn);
+  }
+
+  if (closeBookingPopup) {
+    closeBookingPopup.addEventListener("click", closeBookingPopupFn);
+  }
+
+  if (bookingPopupOverlay) {
+    bookingPopupOverlay.addEventListener("click", closeBookingPopupFn);
+  }
+
+  /* Open popup from footer book links too */
+  document.querySelectorAll('a[data-nav="booking"]').forEach(function (el) {
+    /* Already handled by SPA nav */
+  });
+
+  /* ---- Lightbox ---- */
+  function openLightbox(images, index) {
+    lightboxImages = images;
+    lightboxIndex = index;
+    updateLightboxImage();
+    lightbox.classList.add("active");
+    document.body.classList.add("menu-open");
+  }
+
+  function closeLightboxFn() {
+    lightbox.classList.remove("active");
+    document.body.classList.remove("menu-open");
+  }
+
+  function updateLightboxImage() {
+    if (lightboxImages.length > 0 && lightboxImg) {
+      lightboxImg.src = lightboxImages[lightboxIndex];
+      if (lightboxCounter) {
+        lightboxCounter.textContent =
+          lightboxIndex + 1 + " / " + lightboxImages.length;
+      }
+    }
+  }
+
+  if (lightboxClose) {
+    lightboxClose.addEventListener("click", closeLightboxFn);
+  }
+
+  if (lightboxPrev) {
+    lightboxPrev.addEventListener("click", function () {
+      lightboxIndex =
+        (lightboxIndex - 1 + lightboxImages.length) % lightboxImages.length;
+      updateLightboxImage();
+    });
+  }
+
+  if (lightboxNext) {
+    lightboxNext.addEventListener("click", function () {
+      lightboxIndex = (lightboxIndex + 1) % lightboxImages.length;
+      updateLightboxImage();
+    });
+  }
+
+  lightbox.addEventListener("click", function (e) {
+    if (e.target === lightbox) closeLightboxFn();
+  });
+
+  /* Keyboard navigation for lightbox */
+  document.addEventListener("keydown", function (e) {
+    if (!lightbox.classList.contains("active")) return;
+    if (e.key === "Escape") closeLightboxFn();
+    if (e.key === "ArrowLeft") {
+      lightboxIndex =
+        (lightboxIndex - 1 + lightboxImages.length) % lightboxImages.length;
+      updateLightboxImage();
+    }
+    if (e.key === "ArrowRight") {
+      lightboxIndex = (lightboxIndex + 1) % lightboxImages.length;
+      updateLightboxImage();
+    }
+  });
+
+  /* ---- Gallery Init ---- */
+  function initGallery() {
+    if (!galleryGrid) return;
+    var items = galleryGrid.querySelectorAll(".gallery-item");
+    items.forEach(function (item) {
+      item.addEventListener("click", function () {
+        var visibleItems = galleryGrid.querySelectorAll(
+          ".gallery-item:not(.hidden)",
+        );
+        var images = [];
+        var clickIndex = 0;
+        visibleItems.forEach(function (vi, i) {
+          var img = vi.querySelector("img");
+          if (img) images.push(img.src);
+          if (vi === item) clickIndex = i;
+        });
+        openLightbox(images, clickIndex);
+      });
+    });
+  }
+
+  /* Gallery Filter */
+  var galleryFilterBtns = document.querySelectorAll(".gallery-filter__btn");
+  galleryFilterBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      galleryFilterBtns.forEach(function (b) {
+        b.classList.remove("active");
+      });
+      btn.classList.add("active");
+      var filter = btn.getAttribute("data-filter");
+      if (!galleryGrid) return;
+      var items = galleryGrid.querySelectorAll(".gallery-item");
+      items.forEach(function (item) {
+        var cat = item.getAttribute("data-category");
+        if (filter === "all" || cat === filter) {
+          item.classList.remove("hidden");
+        } else {
+          item.classList.add("hidden");
+        }
+      });
+    });
+  });
+
+  /* ---- Menu Filter ---- */
+  var menuFilterBtns = document.querySelectorAll(".menu-filter__btn");
+  menuFilterBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      menuFilterBtns.forEach(function (b) {
+        b.classList.remove("active");
+      });
+      btn.classList.add("active");
+      var filter = btn.getAttribute("data-filter");
+      if (!menuGrid) return;
+      var items = menuGrid.querySelectorAll(".menu-item");
+      items.forEach(function (item) {
+        var cat = item.getAttribute("data-category");
+        if (filter === "all" || cat === filter) {
+          item.classList.remove("hidden");
+        } else {
+          item.classList.add("hidden");
+        }
+      });
+    });
+  });
+
+  /* ---- FAQ Accordion ---- */
+  document.querySelectorAll(".faq-item__question").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var item = btn.closest(".faq-item");
+      var wasActive = item.classList.contains("active");
+      /* Close all in same accordion */
+      var accordion = item.closest(".faq-accordion");
+      if (accordion) {
+        accordion.querySelectorAll(".faq-item").forEach(function (fi) {
+          fi.classList.remove("active");
+        });
+      }
+      if (!wasActive) {
+        item.classList.add("active");
+      }
+    });
+  });
+
+  /* ---- Counter Animation ---- */
+  function animateCounter(el) {
+    var target = parseFloat(el.getAttribute("data-count"));
+    var isDecimal = target % 1 !== 0;
+    var duration = 2000;
+    var startTime = null;
+    var startVal = 0;
+
+    function step(timestamp) {
+      if (!startTime) startTime = timestamp;
+      var progress = Math.min((timestamp - startTime) / duration, 1);
+      /* Ease out cubic */
+      var eased = 1 - Math.pow(1 - progress, 3);
+      var current = startVal + (target - startVal) * eased;
+      if (isDecimal) {
+        el.textContent = current.toFixed(1);
+      } else {
+        el.textContent = Math.floor(current);
+      }
+      if (progress < 1) {
+        requestAnimationFrame(step);
+      } else {
+        if (isDecimal) {
+          el.textContent = target.toFixed(1);
+        } else {
+          el.textContent = target;
+        }
+      }
+    }
+    requestAnimationFrame(step);
+  }
+
+  function initCounters() {
+    var counters = document.querySelectorAll(".page--active [data-count]");
+    counters.forEach(function (counter) {
+      if (counter.dataset.animated === "true") return;
+      var observer = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              counter.dataset.animated = "true";
+              animateCounter(counter);
+              observer.unobserve(counter);
+            }
+          });
+        },
+        { threshold: 0.5 },
+      );
+      observer.observe(counter);
+    });
+  }
+
+  /* ---- Reveal Animations (Intersection Observer) ---- */
+  function initRevealAnimations() {
+    var reveals = document.querySelectorAll(
+      ".page--active .reveal-up, .page--active .reveal-left, .page--active .reveal-right",
+    );
+    reveals.forEach(function (el) {
+      if (el.classList.contains("revealed")) return;
+      var delay = parseInt(el.getAttribute("data-delay")) || 0;
+      var observer = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              setTimeout(function () {
+                el.classList.add("revealed");
+              }, delay);
+              observer.unobserve(el);
+            }
+          });
+        },
+        { threshold: 0.1, rootMargin: "0px 0px -50px 0px" },
+      );
+      observer.observe(el);
+    });
+  }
+
+  /* ---- Magnetic Button Effect ---- */
+  function initMagneticButtons() {
+    if (
+      window.matchMedia("(pointer: coarse)").matches ||
+      window.innerWidth < 1024
+    )
+      return;
+
+    document.querySelectorAll(".magnetic-btn").forEach(function (btn) {
+      btn.addEventListener("mousemove", function (e) {
+        var rect = btn.getBoundingClientRect();
+        var x = e.clientX - rect.left - rect.width / 2;
+        var y = e.clientY - rect.top - rect.height / 2;
+        btn.style.transform = "translate(" + x * 0.2 + "px, " + y * 0.2 + "px)";
+      });
+
+      btn.addEventListener("mouseleave", function () {
+        btn.style.transform = "";
+      });
+    });
+  }
+
+  /* ---- Toast Notification ---- */
+  function showToast(message, type) {
+    type = type || "success";
+    var existing = document.querySelector(".toast");
+    if (existing) existing.remove();
+
+    var toast = document.createElement("div");
+    toast.className = "toast toast--" + type;
+    var icon =
+      type === "success" ? "fas fa-check-circle" : "fas fa-exclamation-circle";
+    toast.innerHTML =
+      '<i class="' + icon + '"></i><span>' + message + "</span>";
+    document.body.appendChild(toast);
+
+    setTimeout(function () {
+      toast.classList.add("show");
+    }, 50);
+    setTimeout(function () {
+      toast.classList.remove("show");
+      setTimeout(function () {
+        toast.remove();
+      }, 400);
+    }, 4000);
+  }
+
+  /* ---- WhatsApp Message Formatter ---- */
+  function formatBookingForWhatsApp(data) {
+    var msg = "";
+    msg += "━━━━━━━━━━━━━━━━━━━━\n";
+    msg += "🍽️ *THE FRIENDS CATERER*\n";
+    msg += "━━━━━━━━━━━━━━━━━━━━\n\n";
+    msg += "📋 *NEW BOOKING INQUIRY*\n\n";
+
+    msg += "👤 *PERSONAL INFORMATION*\n";
+    msg += "├ Name: " + (data.name || "N/A") + "\n";
+    msg += "├ Phone: " + (data.phone || "N/A") + "\n";
+    msg += "└ Email: " + (data.email || "N/A") + "\n\n";
+
+    msg += "🎉 *EVENT DETAILS*\n";
+    msg += "├ Event Type: " + (data.eventType || "N/A") + "\n";
+    msg += "├ Guests: " + (data.guests || "N/A") + "\n";
+    msg += "├ Date: " + (data.date || "N/A") + "\n";
+    msg += "└ Time: " + (data.time || "N/A") + "\n\n";
+
+    if (data.mealType || data.cuisine || data.serviceType) {
+      msg += "🍽️ *MENU PREFERENCES*\n";
+      msg += "├ Meal Type: " + (data.mealType || "N/A") + "\n";
+      msg += "├ Cuisine: " + (data.cuisine || "N/A") + "\n";
+      msg += "├ Service Type: " + (data.serviceType || "N/A") + "\n";
+      if (data.package) msg += "└ Package: " + data.package + "\n";
+      else msg += "└ Package: N/A\n";
+      msg += "\n";
+    }
+
+    if (data.liveCounters && data.liveCounters.length > 0) {
+      msg += "🔥 *Live Counters:*\n";
+      msg += "└ " + data.liveCounters.join(", ") + "\n\n";
+    }
+
+    if (data.venue || data.city) {
+      msg += "📍 *VENUE & LOGISTICS*\n";
+      msg += "├ Venue: " + (data.venue || "N/A") + "\n";
+      msg += "├ City: " + (data.city || "N/A") + "\n";
+      if (data.setup) msg += "├ Setup: " + data.setup + "\n";
+      if (data.kitchenAccess) msg += "└ Kitchen: " + data.kitchenAccess + "\n";
+      msg += "\n";
+    }
+
+    if (data.dietary && data.dietary.length > 0) {
+      msg += "🥗 *Dietary:*\n";
+      msg += "└ " + data.dietary.join(", ") + "\n\n";
+    }
+
+    if (data.budget) {
+      msg += "💰 *Budget: " + data.budget + "*\n\n";
+    }
+
+    if (data.specialNotes) {
+      msg += "📝 *Special Notes:*\n";
+      msg += "└ " + data.specialNotes + "\n\n";
+    }
+
+    msg += "━━━━━━━━━━━━━━━━━━━━\n";
+    msg +=
+      "📅 Sent: " +
+      new Date().toLocaleString("en-IN", {
+        dateStyle: "medium",
+        timeStyle: "short",
+      }) +
+      "\n";
+    msg += "━━━━━━━━━━━━━━━━━━━━";
+
+    return msg;
+  }
+
+  function formatPopupBookingForWhatsApp(data) {
+    var msg = "";
+    msg += "━━━━━━━━━━━━━━━━━━━━\n";
+    msg += "🍽️ *THE FRIENDS CATERER*\n";
+    msg += "━━━━━━━━━━━━━━━━━━━━\n\n";
+    msg += "📋 *QUICK BOOKING*\n\n";
+    msg += "👤 Name: " + (data.name || "N/A") + "\n";
+    msg += "📞 Phone: " + (data.phone || "N/A") + "\n";
+    msg += "🎉 Event: " + (data.eventType || "N/A") + "\n";
+    msg += "👥 Guests: " + (data.guests || "N/A") + "\n";
+    msg += "📅 Date: " + (data.date || "N/A") + "\n";
+    if (data.budget) msg += "💰 Budget: " + data.budget + "\n";
+    if (data.message) msg += "📝 Notes: " + data.message + "\n";
+    msg += "\n━━━━━━━━━━━━━━━━━━━━\n";
+    msg +=
+      "📅 Sent: " +
+      new Date().toLocaleString("en-IN", {
+        dateStyle: "medium",
+        timeStyle: "short",
+      }) +
+      "\n";
+    msg += "━━━━━━━━━━━━━━━━━━━━";
+    return msg;
+  }
+
+  function formatContactForWhatsApp(data) {
+    var msg = "";
+    msg += "━━━━━━━━━━━━━━━━━━━━\n";
+    msg += "🍽️ *THE FRIENDS CATERER*\n";
+    msg += "━━━━━━━━━━━━━━━━━━━━\n\n";
+    msg += "📩 *CONTACT MESSAGE*\n\n";
+    msg += "👤 Name: " + (data.name || "N/A") + "\n";
+    msg += "📞 Phone: " + (data.phone || "N/A") + "\n";
+    if (data.email) msg += "📧 Email: " + data.email + "\n";
+    if (data.subject) msg += "📌 Subject: " + data.subject + "\n";
+    msg += "💬 Message: " + (data.message || "N/A") + "\n";
+    msg += "\n━━━━━━━━━━━━━━━━━━━━\n";
+    msg +=
+      "📅 Sent: " +
+      new Date().toLocaleString("en-IN", {
+        dateStyle: "medium",
+        timeStyle: "short",
+      }) +
+      "\n";
+    msg += "━━━━━━━━━━━━━━━━━━━━";
+    return msg;
+  }
+
+  function sendToWhatsApp(message) {
+    var phone = "919876543210";
+    var encoded = encodeURIComponent(message);
+    var url = "https://wa.me/" + phone + "?text=" + encoded;
+    window.open(url, "_blank");
+  }
+
+  /* ---- Get Checked Checkboxes ---- */
+  function getCheckedValues(form, name) {
+    var checkboxes = form.querySelectorAll(
+      'input[name="' + name + '"]:checked',
+    );
+    var values = [];
+    checkboxes.forEach(function (cb) {
+      values.push(cb.value);
+    });
+    return values;
+  }
+
+  /* ---- Popup Booking Form Submit ---- */
+  if (popupBookingForm) {
+    popupBookingForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var data = {
+        name: this.querySelector("#popupName").value.trim(),
+        phone: this.querySelector("#popupPhone").value.trim(),
+        eventType: this.querySelector("#popupEventType").value,
+        guests: this.querySelector("#popupGuests").value,
+        date: this.querySelector("#popupDate").value,
+        budget: this.querySelector("#popupBudget").value,
+        message: this.querySelector("#popupMessage").value.trim(),
+      };
+
+      if (
+        !data.name ||
+        !data.phone ||
+        !data.eventType ||
+        !data.guests ||
+        !data.date
+      ) {
+        showToast("Please fill all required fields.", "error");
+        return;
+      }
+
+      /* Format date nicely */
+      if (data.date) {
+        var d = new Date(data.date);
+        data.date = d.toLocaleDateString("en-IN", {
+          day: "numeric",
+          month: "long",
+          year: "numeric",
+        });
+      }
+
+      var message = formatPopupBookingForWhatsApp(data);
+      sendToWhatsApp(message);
+      closeBookingPopupFn();
+      showToast("Redirecting to WhatsApp...", "success");
+      this.reset();
+    });
+  }
+
+  /* ---- Full Booking Form Submit ---- */
+  if (bookingForm) {
+    bookingForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var data = {
+        name: this.querySelector("#bookName").value.trim(),
+        phone: this.querySelector("#bookPhone").value.trim(),
+        email: this.querySelector("#bookEmail").value.trim(),
+        eventType: this.querySelector("#bookEventType").value,
+        guests: this.querySelector("#bookGuests").value,
+        date: this.querySelector("#bookDate").value,
+        time: this.querySelector("#bookTime").value,
+        mealType: this.querySelector("#bookMealType").value,
+        cuisine: this.querySelector("#bookCuisine").value,
+        serviceType: this.querySelector("#bookServiceType").value,
+        package: this.querySelector("#bookPackage").value,
+        liveCounters: getCheckedValues(this, "liveCounters"),
+        venue: this.querySelector("#bookVenue").value.trim(),
+        city: this.querySelector("#bookCity").value.trim(),
+        setup: this.querySelector("#bookSetup").value,
+        kitchenAccess: this.querySelector("#bookKitchenAccess").value,
+        dietary: getCheckedValues(this, "dietary"),
+        budget: this.querySelector("#bookBudget").value,
+        specialNotes: this.querySelector("#bookSpecialNotes").value.trim(),
+      };
+
+      /* Validate required fields */
+      var requiredFields = [
+        "name",
+        "phone",
+        "eventType",
+        "guests",
+        "date",
+        "time",
+        "mealType",
+        "cuisine",
+        "serviceType",
+        "venue",
+        "city",
+      ];
+      var fieldLabels = {
+        name: "Full Name",
+        phone: "Phone Number",
+        eventType: "Event Type",
+        guests: "Guest Count",
+        date: "Event Date",
+        time: "Event Time",
+        mealType: "Meal Type",
+        cuisine: "Cuisine Preference",
+        serviceType: "Service Type",
+        venue: "Venue Address",
+        city: "City/Location",
+      };
+
+      for (var i = 0; i < requiredFields.length; i++) {
+        if (!data[requiredFields[i]]) {
+          showToast("Please fill: " + fieldLabels[requiredFields[i]], "error");
+          return;
+        }
+      }
+
+      /* Format date and time */
+      if (data.date) {
+        var d = new Date(data.date + "T00:00:00");
+        data.date = d.toLocaleDateString("en-IN", {
+          day: "numeric",
+          month: "long",
+          year: "numeric",
+        });
+      }
+      if (data.time) {
+        var t = data.time.split(":");
+        var h = parseInt(t[0]);
+        var m = t[1];
+        var ampm = h >= 12 ? "PM" : "AM";
+        h = h % 12 || 12;
+        data.time = h + ":" + m + " " + ampm;
+      }
+
+      var message = formatBookingForWhatsApp(data);
+      sendToWhatsApp(message);
+      showToast(
+        "Redirecting to WhatsApp with your booking details...",
+        "success",
+      );
+      this.reset();
+    });
+  }
+
+  /* ---- Contact Form Submit ---- */
+  if (contactForm) {
+    contactForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var data = {
+        name: this.querySelector("#contactName").value.trim(),
+        phone: this.querySelector("#contactPhone").value.trim(),
+        email: this.querySelector("#contactEmail").value.trim(),
+        subject: this.querySelector("#contactSubject").value,
+        message: this.querySelector("#contactMessage").value.trim(),
+      };
+
+      if (!data.name || !data.phone || !data.message) {
+        showToast("Please fill all required fields.", "error");
+        return;
+      }
+
+      /* Map subject value to label */
+      var subjectLabels = {
+        general: "General Inquiry",
+        quote: "Request a Quote",
+        menu: "Menu Related",
+        feedback: "Feedback",
+        complaint: "Complaint",
+        other: "Other",
+      };
+      data.subject = subjectLabels[data.subject] || data.subject || "General";
+
+      var message = formatContactForWhatsApp(data);
+      sendToWhatsApp(message);
+      showToast("Redirecting to WhatsApp...", "success");
+      this.reset();
+    });
+  }
+
+  /* ---- Set Min Date for Date Inputs ---- */
+  function setMinDates() {
+    var today = new Date().toISOString().split("T")[0];
+    var dateInputs = document.querySelectorAll('input[type="date"]');
+    dateInputs.forEach(function (input) {
+      input.setAttribute("min", today);
+    });
+  }
+
+  /* ---- Smooth Scroll for Hash Links on Load ---- */
+  function handleInitialHash() {
+    var hash = window.location.hash.replace("#", "");
+    if (hash && hash !== "home" && document.getElementById(hash)) {
+      navigateTo(hash);
+    }
+  }
+
+  /* ---- Magnetic Button Re-init on Page Change ---- */
+  var originalNavigateTo = navigateTo;
+  navigateTo = function (pageId) {
+    originalNavigateTo(pageId);
+    setTimeout(function () {
+      initMagneticButtons();
+      initGallery();
+    }, 500);
+  };
+
+  /* ---- Parallax Effect on Hero ---- */
+  function initParallax() {
+    var hero = document.querySelector(".hero__bg-img");
+    if (!hero) return;
+    window.addEventListener(
+      "scroll",
+      function () {
+        var scrollY = window.scrollY;
+        if (scrollY < window.innerHeight) {
+          hero.style.transform =
+            "scale(1.1) translateY(" + scrollY * 0.3 + "px)";
+        }
+      },
+      { passive: true },
+    );
+  }
+
+  /* ---- Tilt Effect on Cards ---- */
+  function initTiltEffects() {
+    if (
+      window.matchMedia("(pointer: coarse)").matches ||
+      window.innerWidth < 768
+    )
+      return;
+
+    document
+      .querySelectorAll(
+        ".service-card, .pricing-card, .corporate-card, .value-card",
+      )
+      .forEach(function (card) {
+        card.addEventListener("mousemove", function (e) {
+          var rect = card.getBoundingClientRect();
+          var x = (e.clientX - rect.left) / rect.width;
+          var y = (e.clientY - rect.top) / rect.height;
+          var tiltX = (y - 0.5) * 8;
+          var tiltY = (x - 0.5) * -8;
+          card.style.transform =
+            "perspective(800px) rotateX(" +
+            tiltX +
+            "deg) rotateY(" +
+            tiltY +
+            "deg) translateY(-5px)";
+        });
+
+        card.addEventListener("mouseleave", function () {
+          card.style.transform = "";
+        });
+      });
+  }
+
+  /* ---- Text Scramble Effect for Hero ---- */
+  function scrambleText(element, finalText, duration) {
+    duration = duration || 1500;
+    var chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
+    var steps = 20;
+    var interval = duration / steps;
+    var currentStep = 0;
+
+    var timer = setInterval(function () {
+      var text = "";
+      for (var i = 0; i < finalText.length; i++) {
+        if (i < (currentStep / steps) * finalText.length) {
+          text += finalText[i];
+        } else {
+          text += chars[Math.floor(Math.random() * chars.length)];
+        }
+      }
+      element.textContent = text;
+      currentStep++;
+      if (currentStep > steps) {
+        clearInterval(timer);
+        element.textContent = finalText;
+      }
+    }, interval);
+  }
+
+  /* ---- Typing Effect for Hero Badge ---- */
+  function initHeroEffects() {
+    var badge = document.querySelector(".hero__badge");
+    if (badge && !badge.classList.contains("effect-done")) {
+      badge.classList.add("effect-done");
+    }
+  }
+
+  /* ---- Section Background Color Detection ---- */
+  function initSectionObserver() {
+    /* Observe sections for potential background changes */
+  }
+
+  /* ---- Smooth Anchor Scroll for same page elements ---- */
+  document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
+    anchor.addEventListener("click", function (e) {
+      var href = this.getAttribute("href");
+      if (href && href.length > 1) {
+        var targetId = href.substring(1);
+        var targetEl = document.getElementById(targetId);
+        /* If it's a page section, SPA handles it */
+        if (targetEl && targetEl.classList.contains("page")) {
+          e.preventDefault();
+          navigateTo(targetId);
+        }
+      }
+    });
+  });
+
+  /* ---- Image Lazy Load Error Handling ---- */
+  document.querySelectorAll('img[loading="lazy"]').forEach(function (img) {
+    img.addEventListener("error", function () {
+      this.style.background =
+        "linear-gradient(135deg, var(--c-bg-alt), var(--c-border-light))";
+      this.style.minHeight = "200px";
+      this.alt = "Image unavailable";
+    });
+  });
+
+  /* ---- Keyboard Navigation Support ---- */
+  document.addEventListener("keydown", function (e) {
+    /* ESC closes popup/mobile menu */
+    if (e.key === "Escape") {
+      closeBookingPopupFn();
+      closeLightboxFn();
+      closeMobileMenu();
+    }
+  });
+
+  /* ---- Window Resize Handler ---- */
+  var resizeTimer;
+  window.addEventListener("resize", function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () {
+      if (window.innerWidth >= 1024) {
+        closeMobileMenu();
+      }
+      handleHeaderScroll();
+    }, 200);
+  });
+
+  /* ---- Touch Swipe for Lightbox ---- */
+  var touchStartX = 0;
+  var touchEndX = 0;
+
+  if (lightbox) {
+    lightbox.addEventListener(
+      "touchstart",
+      function (e) {
+        touchStartX = e.changedTouches[0].screenX;
+      },
+      { passive: true },
+    );
+
+    lightbox.addEventListener(
+      "touchend",
+      function (e) {
+        touchEndX = e.changedTouches[0].screenX;
+        var diff = touchStartX - touchEndX;
+        if (Math.abs(diff) > 50) {
+          if (diff > 0) {
+            /* Swipe left - next */
+            lightboxIndex = (lightboxIndex + 1) % lightboxImages.length;
+          } else {
+            /* Swipe right - prev */
+            lightboxIndex =
+              (lightboxIndex - 1 + lightboxImages.length) %
+              lightboxImages.length;
+          }
+          updateLightboxImage();
+        }
+      },
+      { passive: true },
+    );
+  }
+
+  /* ---- Service Worker Registration (Optional Enhancement) ---- */
+  /*
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function() {
+            navigator.serviceWorker.register('/sw.js').catch(function() {});
+        });
+    }
+    */
+
+  /* ---- Page Visibility API ---- */
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) {
+      /* Pause any running animations if needed */
+    } else {
+      /* Resume animations */
+      handleHeaderScroll();
+    }
+  });
+
+  /* ---- Dynamic Year in Footer ---- */
+  var footerYearEl = document.querySelector(".footer__bottom p");
+  if (footerYearEl) {
+    var yearText = footerYearEl.textContent;
+    var currentYear = new Date().getFullYear();
+    footerYearEl.textContent = yearText.replace(/\d{4}/, currentYear);
+  }
+
+  /* ---- Scroll Progress Indicator ---- */
+  var scrollProgress = document.createElement("div");
+  scrollProgress.style.cssText =
+    "position:fixed;top:0;left:0;width:0%;height:3px;background:linear-gradient(90deg,var(--c-primary),var(--c-accent));z-index:9999;transition:width 0.1s linear;pointer-events:none;";
+  document.body.appendChild(scrollProgress);
+
+  window.addEventListener(
+    "scroll",
+    function () {
+      var scrollTop = window.scrollY;
+      var docHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+      var scrollPercent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      scrollProgress.style.width = scrollPercent + "%";
+    },
+    { passive: true },
+  );
+
+  /* ---- Number Formatting for Indian Currency ---- */
+  function formatIndianCurrency(num) {
+    var str = num.toString();
+    var lastThree = str.substring(str.length - 3);
+    var otherNumbers = str.substring(0, str.length - 3);
+    if (otherNumbers !== "") {
+      lastThree = "," + lastThree;
+    }
+    return otherNumbers.replace(/\B(?=(\d{2})+(?!\d))/g, ",") + lastThree;
+  }
+
+  /* ---- Debounce Utility ---- */
+  function debounce(func, wait) {
+    var timeout;
+    return function () {
+      var context = this;
+      var args = arguments;
+      clearTimeout(timeout);
+      timeout = setTimeout(function () {
+        func.apply(context, args);
+      }, wait);
+    };
+  }
+
+  /* ---- Throttle Utility ---- */
+  function throttle(func, limit) {
+    var inThrottle;
+    return function () {
+      var context = this;
+      var args = arguments;
+      if (!inThrottle) {
+        func.apply(context, args);
+        inThrottle = true;
+        setTimeout(function () {
+          inThrottle = false;
+        }, limit);
+      }
+    };
+  }
+
+  /* ---- Local Storage for Form Data Persistence ---- */
+  function saveFormData(formKey, formData) {
+    try {
+      localStorage.setItem("tfc_form_" + formKey, JSON.stringify(formData));
+    } catch (e) {
+      /* Silently fail */
+    }
+  }
+
+  function loadFormData(formKey) {
+    try {
+      var data = localStorage.getItem("tfc_form_" + formKey);
+      return data ? JSON.parse(data) : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function clearFormData(formKey) {
+    try {
+      localStorage.removeItem("tfc_form_" + formKey);
+    } catch (e) {
+      /* Silently fail */
+    }
+  }
+
+  /* Auto-save booking form data */
+  if (bookingForm) {
+    var bookingInputs = bookingForm.querySelectorAll("input, select, textarea");
+    bookingInputs.forEach(function (input) {
+      input.addEventListener(
+        "change",
+        debounce(function () {
+          var data = {};
+          bookingInputs.forEach(function (inp) {
+            if (inp.type === "checkbox") {
+              /* Handled separately */
+            } else {
+              data[inp.name] = inp.value;
+            }
+          });
+          saveFormData("booking", data);
+        }, 500),
+      );
+    });
+
+    /* Load saved data */
+    var savedBooking = loadFormData("booking");
+    if (savedBooking) {
+      bookingInputs.forEach(function (inp) {
+        if (savedBooking[inp.name] && inp.type !== "checkbox") {
+          inp.value = savedBooking[inp.name];
+        }
+      });
+    }
+
+    /* Clear saved data on successful submit */
+    bookingForm.addEventListener("submit", function () {
+      clearFormData("booking");
+    });
+  }
+
+  /* ---- Intersection Observer for Animations on Scroll (General) ---- */
+  function observeElements() {
+    var options = {
+      root: null,
+      rootMargin: "0px",
+      threshold: 0.15,
+    };
+
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in-view");
+          /* Don't unobserve - allow re-animation if needed */
+        } else {
+          /* Optional: remove class if you want re-animation */
+          /* entry.target.classList.remove('in-view'); */
+        }
+      });
+    }, options);
+
+    document
+      .querySelectorAll(".page--active .animate-on-scroll")
+      .forEach(function (el) {
+        observer.observe(el);
+      });
+  }
+
+  /* ---- Clipboard Copy for Contact Info ---- */
+  document.querySelectorAll(".contact-info-card").forEach(function (card) {
+    card.style.cursor = "pointer";
+    card.addEventListener("click", function () {
+      var text = card.querySelector("p, a");
+      if (text) {
+        var value = text.textContent.trim();
+        if (navigator.clipboard) {
+          navigator.clipboard
+            .writeText(value)
+            .then(function () {
+              showToast("Copied: " + value, "success");
+            })
+            .catch(function () {
+              /* Fallback */
+              fallbackCopy(value);
+            });
+        } else {
+          fallbackCopy(value);
+        }
+      }
+    });
+  });
+
+  function fallbackCopy(text) {
+    var textArea = document.createElement("textarea");
+    textArea.value = text;
+    textArea.style.position = "fixed";
+    textArea.style.left = "-9999px";
+    document.body.appendChild(textArea);
+    textArea.select();
+    try {
+      document.execCommand("copy");
+      showToast("Copied: " + text, "success");
+    } catch (e) {
+      showToast("Failed to copy", "error");
+    }
+    document.body.removeChild(textArea);
+  }
+
+  /* ---- Dynamic Page Title ---- */
+  function updatePageTitle(pageId) {
+    var titles = {
+      home: "The Friends Caterer | Premium Catering Services in Bankura",
+      about: "About Us | The Friends Caterer",
+      services: "Our Services | The Friends Caterer",
+      menu: "Our Menu | The Friends Caterer",
+      wedding: "Wedding Catering | The Friends Caterer",
+      corporate: "Corporate Catering | The Friends Caterer",
+      parties: "Private Party Catering | The Friends Caterer",
+      gallery: "Gallery | The Friends Caterer",
+      testimonials: "Testimonials | The Friends Caterer",
+      pricing: "Pricing | The Friends Caterer",
+      faq: "FAQ | The Friends Caterer",
+      contact: "Contact Us | The Friends Caterer",
+      booking: "Book Your Event | The Friends Caterer",
+      privacy: "Privacy Policy | The Friends Caterer",
+      terms: "Terms of Service | The Friends Caterer",
+      refund: "Refund Policy | The Friends Caterer",
+      disclaimer: "Disclaimer | The Friends Caterer",
+    };
+    document.title = titles[pageId] || titles.home;
+  }
+
+  /* Override navigateTo to update title */
+  var _prevNavigateTo = navigateTo;
+  navigateTo = function (pageId) {
+    _prevNavigateTo(pageId);
+    updatePageTitle(pageId);
+  };
+
+  /* ---- Form Input Focus Animations ---- */
+  document
+    .querySelectorAll(
+      ".form-group input, .form-group select, .form-group textarea",
+    )
+    .forEach(function (input) {
+      input.addEventListener("focus", function () {
+        this.closest(".form-group").classList.add("form-group--focused");
+      });
+      input.addEventListener("blur", function () {
+        this.closest(".form-group").classList.remove("form-group--focused");
+        if (this.value.trim()) {
+          this.closest(".form-group").classList.add("form-group--filled");
+        } else {
+          this.closest(".form-group").classList.remove("form-group--filled");
+        }
+      });
+
+      /* Trigger filled state on load for prefilled inputs */
+      if (input.value.trim()) {
+        input.closest(".form-group").classList.add("form-group--filled");
+      }
+    });
+
+  /* ---- Smooth Section Reveal with Stagger ---- */
+  function staggerReveal(container, selector, delayStep) {
+    delayStep = delayStep || 100;
+    var items = container.querySelectorAll(selector);
+    items.forEach(function (item, index) {
+      item.style.transitionDelay = index * delayStep + "ms";
+    });
+  }
+
+  /* Apply stagger to grids */
+  document
+    .querySelectorAll(
+      ".services-grid, .featured-dishes, .ceremony-grid, .corporate-grid, .parties-grid, .values-grid, .team-grid, .testimonials-grid, .pricing-grid, .faq-grid",
+    )
+    .forEach(function (grid) {
+      var children = grid.children;
+      for (var i = 0; i < children.length; i++) {
+        if (!children[i].getAttribute("data-delay")) {
+          children[i].setAttribute("data-delay", (i * 80).toString());
+        }
+      }
+    });
+
+  /* ---- Phone Number Formatting ---- */
+  document.querySelectorAll('input[type="tel"]').forEach(function (input) {
+    input.addEventListener("input", function () {
+      var value = this.value.replace(/\D/g, "");
+      if (value.length > 10) value = value.substring(0, 10);
+      this.value = value;
+    });
+  });
+
+  /* ---- Email Validation ---- */
+  function isValidEmail(email) {
+    if (!email) return true; /* Optional field */
+    var regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return regex.test(email);
+  }
+
+  /* ---- Exit Intent Popup (Desktop Only) ---- */
+  var exitIntentShown = false;
+  if (window.innerWidth > 1024) {
+    document.addEventListener("mouseleave", function (e) {
+      if (e.clientY < 10 && !exitIntentShown && currentPage === "home") {
+        exitIntentShown = true;
+        /* Show booking popup */
+        openBookingPopupFn();
+      }
+    });
+  }
+
+  /* ---- Performance: Lazy Load Non-Critical Images ---- */
+  if ("IntersectionObserver" in window) {
+    var imgObserver = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            var img = entry.target;
+            if (img.dataset.src) {
+              img.src = img.dataset.src;
+              img.removeAttribute("data-src");
+            }
+            imgObserver.unobserve(img);
+          }
+        });
+      },
+      { rootMargin: "200px" },
+    );
+
+    document.querySelectorAll("img[data-src]").forEach(function (img) {
+      imgObserver.observe(img);
+    });
+  }
+
+  /* ---- Console Branding ---- */
+  console.log(
+    "%c🍽️ The Friends Caterer",
+    "color: #8B6914; font-size: 20px; font-weight: bold; font-family: Georgia, serif;",
+  );
+  console.log(
+    "%cPremium Catering Services | Bankura, West Bengal",
+    "color: #6B6B6B; font-size: 12px; font-family: sans-serif;",
+  );
+  console.log(
+    "%chttps://wa.me/919876543210",
+    "color: #25D366; font-size: 11px;",
+  );
+
+  /* ---- Initialize Everything ---- */
+  function init() {
+    initCursor();
+    initMagneticButtons();
+    initGallery();
+    initParallax();
+    initTiltEffects();
+    initHeroEffects();
+    setMinDates();
+    handleInitialHash();
+    initCounters();
+    observeElements();
+    updatePageTitle(currentPage);
+
+    /* Small delay to ensure DOM is ready */
+    setTimeout(function () {
+      handleHeaderScroll();
+    }, 100);
+  }
+
+  /* Run init after DOM is ready */
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+
+  /* ---- Re-initialize on page navigation ---- */
+  var _origNav = navigateTo;
+  navigateTo = function (pageId) {
+    _origNav(pageId);
+    setTimeout(function () {
+      initTiltEffects();
+      setMinDates();
+    }, 600);
+  };
+})();

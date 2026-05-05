@@ -1,0 +1,2982 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="The Friends Caterer - Bankura's Premier Catering Service. Authentic Bengali cuisine, wedding catering, corporate events, and more.">
+    <meta name="keywords" content="caterer, catering service, Bengali food, wedding catering, Bankura, West Bengal">
+    <meta name="author" content="The Friends Caterer">
+    <meta property="og:title" content="The Friends Caterer - Premium Catering Services">
+    <meta property="og:description"
+        content="Crafting Culinary Memories - Where authentic Bengali flavors meet world-class presentation.">
+    <meta property="og:type" content="website">
+    <title>The Friends Caterer | Premium Catering Services in Bankura</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Preloader -->
+    <div class="preloader" id="preloader">
+        <div class="preloader__inner">
+            <div class="preloader__logo">
+                <span class="preloader__logo-text">The Friends</span>
+                <span class="preloader__logo-sub">Caterer</span>
+            </div>
+            <div class="preloader__bar">
+                <div class="preloader__bar-fill"></div>
+            </div>
+            <span class="preloader__text">Loading experience...</span>
+        </div>
+    </div>
+
+    <!-- Cursor -->
+    <div class="cursor" id="cursor">
+        <div class="cursor__dot"></div>
+        <div class="cursor__outline"></div>
+    </div>
+
+    <!-- Navigation -->
+    <header class="header" id="header">
+        <div class="header__inner">
+            <a href="#home" class="header__logo magnetic-btn" data-nav="home">
+                <span class="header__logo-main">The Friends</span>
+                <span class="header__logo-sub">Caterer</span>
+            </a>
+            <nav class="header__nav" id="mainNav">
+                <ul class="header__nav-list">
+                    <li class="header__nav-item">
+                        <a href="#home" class="header__nav-link active" data-nav="home">Home</a>
+                    </li>
+                    <li class="header__nav-item">
+                        <a href="#about" class="header__nav-link" data-nav="about">About</a>
+                    </li>
+                    <li class="header__nav-item header__nav-item--has-dropdown">
+                        <a href="#services" class="header__nav-link" data-nav="services">Services <i
+                                class="fas fa-chevron-down"></i></a>
+                        <ul class="header__dropdown">
+                            <li><a href="#wedding" data-nav="wedding">Wedding Catering</a></li>
+                            <li><a href="#corporate" data-nav="corporate">Corporate Events</a></li>
+                            <li><a href="#parties" data-nav="parties">Private Parties</a></li>
+                        </ul>
+                    </li>
+                    <li class="header__nav-item">
+                        <a href="#menu" class="header__nav-link" data-nav="menu">Menu</a>
+                    </li>
+                    <li class="header__nav-item">
+                        <a href="#gallery" class="header__nav-link" data-nav="gallery">Gallery</a>
+                    </li>
+                    <li class="header__nav-item">
+                        <a href="#testimonials" class="header__nav-link" data-nav="testimonials">Reviews</a>
+                    </li>
+                    <li class="header__nav-item">
+                        <a href="#pricing" class="header__nav-link" data-nav="pricing">Pricing</a>
+                    </li>
+                    <li class="header__nav-item">
+                        <a href="#contact" class="header__nav-link" data-nav="contact">Contact</a>
+                    </li>
+                </ul>
+            </nav>
+            <div class="header__actions">
+                <!-- <a href="https://wa.me/919876543210" class="header__wa-btn magnetic-btn" target="_blank" rel="noopener">
+                    <i class="fab fa-whatsapp"></i>
+                </a> -->
+                <button class="header__book-btn btn btn--primary magnetic-btn" id="openBookingPopup">
+                    <span>Book Now</span>
+                </button>
+                <button class="header__menu-toggle" id="menuToggle" aria-label="Toggle menu">
+                    <span class="header__menu-line"></span>
+                    <span class="header__menu-line"></span>
+                    <span class="header__menu-line"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu__bg"></div>
+        <div class="mobile-menu__content">
+            <nav class="mobile-menu__nav">
+                <ul class="mobile-menu__list">
+                    <li><a href="#home" class="mobile-menu__link active" data-nav="home">Home</a></li>
+                    <li><a href="#about" class="mobile-menu__link" data-nav="about">About Us</a></li>
+                    <li><a href="#services" class="mobile-menu__link" data-nav="services">Services</a></li>
+                    <li><a href="#menu" class="mobile-menu__link" data-nav="menu">Menu</a></li>
+                    <li><a href="#wedding" class="mobile-menu__link" data-nav="wedding">Wedding</a></li>
+                    <li><a href="#corporate" class="mobile-menu__link" data-nav="corporate">Corporate</a></li>
+                    <li><a href="#parties" class="mobile-menu__link" data-nav="parties">Parties</a></li>
+                    <li><a href="#gallery" class="mobile-menu__link" data-nav="gallery">Gallery</a></li>
+                    <li><a href="#testimonials" class="mobile-menu__link" data-nav="testimonials">Reviews</a></li>
+                    <li><a href="#pricing" class="mobile-menu__link" data-nav="pricing">Pricing</a></li>
+                    <li><a href="#faq" class="mobile-menu__link" data-nav="faq">FAQ</a></li>
+                    <li><a href="#contact" class="mobile-menu__link" data-nav="contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="mobile-menu__footer">
+                <a href="tel:+919876543210" class="mobile-menu__contact">
+                    <i class="fas fa-phone"></i> +91 98765 43210
+                </a>
+                <a href="https://wa.me/919876543210" class="mobile-menu__wa" target="_blank" rel="noopener">
+                    <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Popup -->
+    <div class="booking-popup" id="bookingPopup">
+        <div class="booking-popup__overlay" id="bookingPopupOverlay"></div>
+        <div class="booking-popup__container">
+            <button class="booking-popup__close" id="closeBookingPopup" aria-label="Close popup">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="booking-popup__header">
+                <i class="fab fa-whatsapp"></i>
+                <h2>Quick Booking</h2>
+                <p>Fill in details & get instant quote on WhatsApp</p>
+            </div>
+            <form class="booking-popup__form" id="popupBookingForm">
+                <div class="form-group">
+                    <label for="popupName">Full Name *</label>
+                    <input type="text" id="popupName" name="name" required placeholder="Your full name">
+                </div>
+                <div class="form-group">
+                    <label for="popupPhone">Phone Number *</label>
+                    <input type="tel" id="popupPhone" name="phone" required placeholder="10-digit mobile"
+                        pattern="[0-9]{10}">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="popupEventType">Event Type *</label>
+                        <select id="popupEventType" name="eventType" required>
+                            <option value="">Select</option>
+                            <option value="Wedding Reception">Wedding</option>
+                            <option value="Birthday Party">Birthday</option>
+                            <option value="Corporate Event">Corporate</option>
+                            <option value="Anniversary">Anniversary</option>
+                            <option value="Housewarming">Housewarming</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="popupGuests">Guests *</label>
+                        <select id="popupGuests" name="guests" required>
+                            <option value="">Select</option>
+                            <option value="Below 50">Below 50</option>
+                            <option value="50-100">50-100</option>
+                            <option value="100-200">100-200</option>
+                            <option value="200-500">200-500</option>
+                            <option value="500-1000">500-1000</option>
+                            <option value="1000+">1000+</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="popupDate">Event Date *</label>
+                        <input type="date" id="popupDate" name="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="popupBudget">Budget</label>
+                        <select id="popupBudget" name="budget">
+                            <option value="">Select</option>
+                            <option value="₹500/plate">Silver (₹500)</option>
+                            <option value="₹800/plate">Gold (₹800)</option>
+                            <option value="₹1200/plate">Platinum (₹1200)</option>
+                            <option value="₹1800/plate">Royal (₹1800)</option>
+                            <option value="Custom">Custom</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="popupMessage">Additional Message</label>
+                    <textarea id="popupMessage" name="message" rows="3"
+                        placeholder="Any special requirements..."></textarea>
+                </div>
+                <button type="submit" class="btn btn--whatsapp btn--full">
+                    <i class="fab fa-whatsapp"></i>
+                    <span>Send via WhatsApp</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Gallery Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox__close" id="lightboxClose" aria-label="Close lightbox">
+            <i class="fas fa-times"></i>
+        </button>
+        <button class="lightbox__nav lightbox__nav--prev" id="lightboxPrev" aria-label="Previous image">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        <button class="lightbox__nav lightbox__nav--next" id="lightboxNext" aria-label="Next image">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+        <div class="lightbox__content">
+            <img src="" alt="" class="lightbox__img" id="lightboxImg">
+            <div class="lightbox__counter" id="lightboxCounter"></div>
+        </div>
+    </div>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- WhatsApp Float -->
+    <a href="https://wa.me/919876543210?text=Hi%20The%20Friends%20Caterer!%20I'm%20interested%20in%20your%20catering%20services."
+        class="whatsapp-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+        <span class="whatsapp-float__pulse"></span>
+    </a>
+
+    <main class="main" id="mainContent">
+        <!-- ==================== HOME PAGE ==================== -->
+        <section class="page page--active" id="home" data-page="home">
+            <div class="hero">
+                <div class="hero__bg">
+                    <img src="https://www.kitchenherald.com/wp-content/uploads/2023/03/Best-Corporate-Catering-Service.jpg"
+                        alt="Premium catering spread" class="hero__bg-img" loading="eager">
+                    <div class="hero__bg-overlay"></div>
+                    <div class="hero__bg-gradient"></div>
+                </div>
+                <div class="hero__deco hero__deco--1" aria-hidden="true"></div>
+                <div class="hero__deco hero__deco--2" aria-hidden="true"></div>
+                <div class="hero__container">
+                    <div class="hero__content">
+                        <div class="hero__badge reveal-up">
+                            <span class="hero__badge-dot"></span>
+                            Bankura's Premier Catering Service
+                        </div>
+                        <h1 class="hero__title">
+                            <span class="hero__title-line reveal-up"><span
+                                    class="hero__title-word">Crafting</span></span>
+                            <span class="hero__title-line reveal-up"><span
+                                    class="hero__title-word hero__title-word--accent">Culinary</span></span>
+                            <span class="hero__title-line reveal-up"><span
+                                    class="hero__title-word">Memories</span></span>
+                        </h1>
+                        <p class="hero__desc reveal-up">
+                            Where authentic Bengali flavors meet world-class presentation.
+                            Every dish tells a story, every event becomes an unforgettable experience.
+                        </p>
+                        <div class="hero__actions reveal-up">
+                            <a href="#booking" class="btn btn--primary magnetic-btn" data-nav="booking">
+                                <span>Plan Your Event</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                            <a href="#menu" class="btn btn--outline magnetic-btn" data-nav="menu">
+                                <span>Explore Menu</span>
+                            </a>
+                        </div>
+                        <div class="hero__stats reveal-up">
+                            <div class="hero__stat">
+                                <span class="hero__stat-num" data-count="1500">0</span><span
+                                    class="hero__stat-suffix">+</span>
+                                <span class="hero__stat-label">Events Served</span>
+                            </div>
+                            <div class="hero__stat-divider"></div>
+                            <div class="hero__stat">
+                                <span class="hero__stat-num" data-count="12">0</span><span
+                                    class="hero__stat-suffix">+</span>
+                                <span class="hero__stat-label">Years Experience</span>
+                            </div>
+                            <div class="hero__stat-divider"></div>
+                            <div class="hero__stat">
+                                <span class="hero__stat-num" data-count="98">0</span><span
+                                    class="hero__stat-suffix">%</span>
+                                <span class="hero__stat-label">Client Satisfaction</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hero__scroll">
+                        <div class="hero__scroll-line"></div>
+                        <span>Scroll to explore</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Marquee -->
+            <div class="marquee" aria-hidden="true">
+                <div class="marquee__track">
+                    <span class="marquee__item">Wedding Catering</span>
+                    <span class="marquee__sep"><i class="fas fa-diamond"></i></span>
+                    <span class="marquee__item">Corporate Events</span>
+                    <span class="marquee__sep"><i class="fas fa-diamond"></i></span>
+                    <span class="marquee__item">Bengali Cuisine</span>
+                    <span class="marquee__sep"><i class="fas fa-diamond"></i></span>
+                    <span class="marquee__item">Multi-Cuisine</span>
+                    <span class="marquee__sep"><i class="fas fa-diamond"></i></span>
+                    <span class="marquee__item">Live Counters</span>
+                    <span class="marquee__sep"><i class="fas fa-diamond"></i></span>
+                    <span class="marquee__item">Premium Presentation</span>
+                    <span class="marquee__sep"><i class="fas fa-diamond"></i></span>
+                    <span class="marquee__item">Wedding Catering</span>
+                    <span class="marquee__sep"><i class="fas fa-diamond"></i></span>
+                    <span class="marquee__item">Corporate Events</span>
+                    <span class="marquee__sep"><i class="fas fa-diamond"></i></span>
+                    <span class="marquee__item">Bengali Cuisine</span>
+                    <span class="marquee__sep"><i class="fas fa-diamond"></i></span>
+                    <span class="marquee__item">Multi-Cuisine</span>
+                    <span class="marquee__sep"><i class="fas fa-diamond"></i></span>
+                    <span class="marquee__item">Live Counters</span>
+                    <span class="marquee__sep"><i class="fas fa-diamond"></i></span>
+                    <span class="marquee__item">Premium Presentation</span>
+                    <span class="marquee__sep"><i class="fas fa-diamond"></i></span>
+                </div>
+            </div>
+
+            <!-- About Preview -->
+            <div class="section section--about-preview">
+                <div class="container">
+                    <div class="about-preview">
+                        <div class="about-preview__images">
+                            <div class="about-preview__img about-preview__img--main reveal-left">
+                                <img src="https://www.kitchenherald.com/wp-content/uploads/2023/03/Best-Corporate-Catering-Service.jpg"
+                                    alt="Our head chef at work" loading="lazy">
+                                <div class="about-preview__img-badge">
+                                    <span class="about-preview__img-badge-num">12+</span>
+                                    <span class="about-preview__img-badge-text">Years of Excellence</span>
+                                </div>
+                            </div>
+                            <div class="about-preview__img about-preview__img--secondary reveal-right">
+                                <img src="https://image.wedmegood.com/resized/720X/uploads/member/25070816/1725004785_image4238.jpg"
+                                    alt="Beautifully plated dish" loading="lazy">
+                            </div>
+                            <div class="about-preview__deco" aria-hidden="true"></div>
+                        </div>
+                        <div class="about-preview__content">
+                            <div class="section-label reveal-up">
+                                <span class="section-label__line"></span>
+                                Our Story
+                            </div>
+                            <h2 class="section-title reveal-up">
+                                A Legacy of <em>Flavor</em> & <em>Passion</em>
+                            </h2>
+                            <p class="about-preview__text reveal-up">
+                                Born from a deep love for Bengali culinary traditions, The Friends Caterer
+                                has been the cornerstone of memorable events across Bankura and beyond.
+                                What began as a small family endeavor has blossomed into one of the most
+                                trusted catering names in the region.
+                            </p>
+                            <p class="about-preview__text reveal-up">
+                                Every dish we serve carries the warmth of home-cooked meals, elevated
+                                with professional finesse and artistic presentation. From intimate
+                                gatherings to grand wedding feasts, we pour our heart into every plate.
+                            </p>
+                            <div class="about-preview__features reveal-up">
+                                <div class="about-preview__feature">
+                                    <div class="about-preview__feature-icon">
+                                        <i class="fas fa-leaf"></i>
+                                    </div>
+                                    <div>
+                                        <h4>Fresh Ingredients</h4>
+                                        <p>Locally sourced, farm-fresh produce daily</p>
+                                    </div>
+                                </div>
+                                <div class="about-preview__feature">
+                                    <div class="about-preview__feature-icon">
+                                        <i class="fas fa-users"></i>
+                                    </div>
+                                    <div>
+                                        <h4>Expert Team</h4>
+                                        <p>50+ skilled culinary professionals</p>
+                                    </div>
+                                </div>
+                                <div class="about-preview__feature">
+                                    <div class="about-preview__feature-icon">
+                                        <i class="fas fa-award"></i>
+                                    </div>
+                                    <div>
+                                        <h4>Quality Assured</h4>
+                                        <p>FSSAI certified with hygiene protocols</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <a href="#about" class="btn btn--primary magnetic-btn reveal-up" data-nav="about">
+                                <span>Know More About Us</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Services Preview -->
+            <div class="section section--services-preview">
+                <div class="container">
+                    <div class="section-header section-header--center">
+                        <div class="section-label section-label--center reveal-up">
+                            <span class="section-label__line"></span>
+                            What We Offer
+                            <span class="section-label__line"></span>
+                        </div>
+                        <h2 class="section-title section-title--center reveal-up">
+                            Exceptional Catering <em>Services</em>
+                        </h2>
+                        <p class="section-subtitle reveal-up">
+                            From grand wedding celebrations to intimate corporate gatherings,
+                            we deliver culinary excellence tailored to your vision.
+                        </p>
+                    </div>
+                    <div class="services-grid">
+                        <div class="service-card reveal-up" data-delay="0">
+                            <div class="service-card__icon">
+                                <i class="fas fa-ring"></i>
+                            </div>
+                            <div class="service-card__num">01</div>
+                            <h3 class="service-card__title">Wedding Catering</h3>
+                            <p class="service-card__desc">Grand biyayer khabar with authentic Bengali spread, live
+                                counters, and royal presentation for your special day.</p>
+                            <a href="#wedding" class="service-card__link" data-nav="wedding">
+                                <span>Explore</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                        <div class="service-card reveal-up" data-delay="100">
+                            <div class="service-card__icon">
+                                <i class="fas fa-building"></i>
+                            </div>
+                            <div class="service-card__num">02</div>
+                            <h3 class="service-card__title">Corporate Events</h3>
+                            <p class="service-card__desc">Professional catering solutions for conferences, seminars,
+                                team lunches, and annual celebrations.</p>
+                            <a href="#corporate" class="service-card__link" data-nav="corporate">
+                                <span>Explore</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                        <div class="service-card reveal-up" data-delay="200">
+                            <div class="service-card__icon">
+                                <i class="fas fa-glass-cheers"></i>
+                            </div>
+                            <div class="service-card__num">03</div>
+                            <h3 class="service-card__title">Private Parties</h3>
+                            <p class="service-card__desc">Birthdays, anniversaries, housewarmings — customized menus
+                                that make every celebration extraordinary.</p>
+                            <a href="#parties" class="service-card__link" data-nav="parties">
+                                <span>Explore</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Featured Menu -->
+            <div class="section section--featured-menu">
+                <div class="container">
+                    <div class="section-header">
+                        <div class="section-label reveal-up">
+                            <span class="section-label__line"></span>
+                            Signature Dishes
+                        </div>
+                        <h2 class="section-title reveal-up">
+                            Flavors That <em>Define</em> Us
+                        </h2>
+                    </div>
+                    <div class="featured-dishes">
+                        <div class="featured-dish reveal-up" data-delay="0">
+                            <div class="featured-dish__img">
+                                <img src="https://static.toiimg.com/thumb/75489936.cms?imgsize=2071135&width=800&height=800"
+                                    alt="Mutton Kosha Mangsho" loading="lazy">
+                                <div class="featured-dish__img-overlay">
+                                    <span class="featured-dish__tag">Non-Veg</span>
+                                </div>
+                            </div>
+                            <div class="featured-dish__content">
+                                <h3>Mutton Kosha Mangsho</h3>
+                                <p>Slow-cooked in rich spiced gravy with caramelized onions — a Bengali masterpiece.</p>
+                                <div class="featured-dish__badge">Chef's Special</div>
+                            </div>
+                        </div>
+                        <div class="featured-dish reveal-up" data-delay="100">
+                            <div class="featured-dish__img">
+                                <img src="https://hungryforever.net/wp-content/uploads/2016/08/Macher-Jhol-Recipe2.jpg"
+                                    alt="Fish Curry" loading="lazy">
+                                <div class="featured-dish__img-overlay">
+                                    <span class="featured-dish__tag">Non-Veg</span>
+                                </div>
+                            </div>
+                            <div class="featured-dish__content">
+                                <h3>Macher Jhol</h3>
+                                <p>Tender fish pieces in a light mustard-turmeric broth — comfort food at its finest.
+                                </p>
+                                <div class="featured-dish__badge">Traditional</div>
+                            </div>
+                        </div>
+                        <div class="featured-dish reveal-up" data-delay="200">
+                            <div class="featured-dish__img">
+                                <img src="https://ganguram.com/cdn/shop/files/mishti-dahi-handi-1.jpg?v=1757427747&width=480"
+                                    alt="Mishti Doi" loading="lazy">
+                                <div class="featured-dish__img-overlay">
+                                    <span class="featured-dish__tag featured-dish__tag--veg">Veg</span>
+                                </div>
+                            </div>
+                            <div class="featured-dish__content">
+                                <h3>Mishti Doi & Sandesh</h3>
+                                <p>Handcrafted traditional Bengali sweets made from fresh chhena and jaggery.</p>
+                                <div class="featured-dish__badge">Must-Try</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="section-footer reveal-up">
+                        <a href="#menu" class="btn btn--outline magnetic-btn" data-nav="menu">
+                            <span>View Full Menu</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Testimonial Preview -->
+            <div class="section section--testimonial-preview">
+                <div class="container">
+                    <div class="testimonial-preview">
+                        <div class="testimonial-preview__content">
+                            <div class="section-label reveal-up">
+                                <span class="section-label__line"></span>
+                                Client Love
+                            </div>
+                            <h2 class="section-title reveal-up">
+                                What Our <em>Clients</em> Say
+                            </h2>
+                            <div class="testimonial-preview__card reveal-up">
+                                <div class="testimonial-preview__stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <blockquote class="testimonial-preview__quote">
+                                    "The Friends Caterer made our wedding absolutely magical. The food was beyond
+                                    expectations — every guest praised the mutton kosha and the spread was so elegant.
+                                    Truly the best in Bankura!"
+                                </blockquote>
+                                <div class="testimonial-preview__author">
+                                    <div class="testimonial-preview__author-avatar">
+                                        <img src="https://picsum.photos/seed/person1/80/80.jpg" alt="Client"
+                                            loading="lazy">
+                                    </div>
+                                    <div>
+                                        <strong>Priya & Arjun Sarkar</strong>
+                                        <span>Wedding Reception, Bankura</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <a href="#testimonials" class="btn btn--outline magnetic-btn reveal-up"
+                                data-nav="testimonials">
+                                <span>Read All Reviews</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                        <div class="testimonial-preview__image reveal-right">
+                            <img src="https://images.jdmagicbox.com/quickquotes/listicle/dp-contract-img-glry_1715082440883_qlspf_2000x1500.jpg"
+                                alt="Happy wedding couple" loading="lazy">
+                            <div class="testimonial-preview__image-deco" aria-hidden="true"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTA Section -->
+            <div class="section section--cta">
+                <div class="container">
+                    <div class="cta-section reveal-up">
+                        <div class="cta-section__bg" aria-hidden="true">
+                            <img src="https://californiacookout.com/wp-content/uploads/2025/06/631617f4ebd52dee14dbf3f11eb273b9.jpg"
+                                alt="" loading="lazy">
+                        </div>
+                        <div class="cta-section__content">
+                            <h2 class="cta-section__title">Ready to Create Unforgettable Moments?</h2>
+                            <p class="cta-section__desc">
+                                Let us design a bespoke culinary experience for your next event.
+                                From menu curation to flawless execution — we handle it all.
+                            </p>
+                            <div class="cta-section__actions">
+                                <a href="#booking" class="btn btn--primary btn--large magnetic-btn" data-nav="booking">
+                                    <span>Get Free Quote</span>
+                                    <i class="fas fa-arrow-right"></i>
+                                </a>
+                                <a href="https://wa.me/919876543210" class="btn btn--white magnetic-btn" target="_blank"
+                                    rel="noopener">
+                                    <i class="fab fa-whatsapp"></i>
+                                    <span>Chat on WhatsApp</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== ABOUT PAGE ==================== -->
+        <section class="page" id="about" data-page="about">
+            <div class="page-hero page-hero--about">
+                <div class="page-hero__bg">
+                    <img src="https://content.jdmagicbox.com/comp/kolkata/h4/033pxx33.xx33.190902135134.b7h4/catalogue/laxmi-kitchen-new-town-kolkata-tiffin-services-xlv61qwnyt.jpg"
+                        alt="" loading="lazy">
+                    <div class="page-hero__overlay"></div>
+                </div>
+                <div class="page-hero__content">
+                    <div class="section-label section-label--center section-label--light reveal-up">
+                        <span class="section-label__line"></span>
+                        About Us
+                        <span class="section-label__line"></span>
+                    </div>
+                    <h1 class="page-hero__title reveal-up">The Story Behind <em>The Friends</em></h1>
+                    <p class="page-hero__desc reveal-up">A journey of passion, flavor, and unwavering commitment to
+                        excellence.</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="container">
+                    <div class="about-story">
+                        <div class="about-story__text">
+                            <h2 class="section-title reveal-up">From a Small Kitchen to <em>Grand Celebrations</em></h2>
+                            <p class="about-story__para reveal-up">
+                                The Friends Caterer was founded with a simple yet powerful belief: that great food has
+                                the
+                                ability to bring people together and create memories that last a lifetime. Started over
+                                12 years ago in the heart of Bankura, West Bengal, we began as a humble catering
+                                service serving traditional Bengali meals at local gatherings.
+                            </p>
+                            <p class="about-story__para reveal-up">
+                                Our founder, driven by an inherited passion for Bengali cuisine, spent years perfecting
+                                family recipes and developing new ones that honor tradition while embracing modern
+                                culinary techniques. Today, The Friends Caterer stands as one of the most sought-after
+                                catering services in the region, having served over 1,500 events.
+                            </p>
+                            <p class="about-story__para reveal-up">
+                                We take immense pride in our ability to cater to diverse tastes — from authentic
+                                Bengali feasts to multi-cuisine spreads that include North Indian, South Indian,
+                                Chinese, and Continental dishes. Every menu is crafted with care, every ingredient
+                                sourced with intention, and every dish presented with artistry.
+                            </p>
+                        </div>
+                        <div class="about-story__gallery reveal-right">
+                            <div class="about-story__gallery-item">
+                                <img src="https://cdn0.weddingwire.in/vendor/2018/3_2/960/jpg/caterers-fairys-kitchen-catering-setup-15_15_432018-167021395387033.jpeg"
+                                    alt="Our team preparing food" loading="lazy">
+                            </div>
+                            <div class="about-story__gallery-item">
+                                <img src="https://www.babulcaterer.com/wp-content/uploads/2026/02/wedding-catering-services-kolkata-2026.jpg"
+                                    alt="Fresh spices" loading="lazy">
+                            </div>
+                            <div class="about-story__gallery-item about-story__gallery-item--wide">
+                                <img src="https://www.babulcaterer.com/wp-content/uploads/2026/04/kolkata-wedding-catering-price-list.jpg"
+                                    alt="Elegant banquet setup" loading="lazy">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section section--values">
+                <div class="container">
+                    <div class="section-header section-header--center">
+                        <div class="section-label section-label--center reveal-up">
+                            <span class="section-label__line"></span>
+                            Our Values
+                            <span class="section-label__line"></span>
+                        </div>
+                        <h2 class="section-title section-title--center reveal-up">What We <em>Stand For</em></h2>
+                    </div>
+                    <div class="values-grid">
+                        <div class="value-card reveal-up" data-delay="0">
+                            <div class="value-card__icon"><i class="fas fa-heart"></i></div>
+                            <h3 class="value-card__title">Passion for Food</h3>
+                            <p class="value-card__desc">Every dish is prepared with genuine love and dedication,
+                                treating each event as if it were our own family celebration.</p>
+                        </div>
+                        <div class="value-card reveal-up" data-delay="100">
+                            <div class="value-card__icon"><i class="fas fa-shield-halved"></i></div>
+                            <h3 class="value-card__title">Quality & Hygiene</h3>
+                            <p class="value-card__desc">FSSAI certified operations with rigorous hygiene protocols. We
+                                never compromise on the quality of ingredients or preparation.</p>
+                        </div>
+                        <div class="value-card reveal-up" data-delay="200">
+                            <div class="value-card__icon"><i class="fas fa-handshake"></i></div>
+                            <h3 class="value-card__title">Client First</h3>
+                            <p class="value-card__desc">Your vision is our blueprint. We listen, customize, and deliver
+                                exactly what you envision — and then some.</p>
+                        </div>
+                        <div class="value-card reveal-up" data-delay="300">
+                            <div class="value-card__icon"><i class="fas fa-seedling"></i></div>
+                            <h3 class="value-card__title">Sustainability</h3>
+                            <p class="value-card__desc">Locally sourced ingredients, minimal waste practices, and
+                                eco-friendly serving options for a greener tomorrow.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section section--timeline">
+                <div class="container">
+                    <div class="section-header section-header--center">
+                        <div class="section-label section-label--center reveal-up">
+                            <span class="section-label__line"></span>
+                            Our Journey
+                            <span class="section-label__line"></span>
+                        </div>
+                        <h2 class="section-title section-title--center reveal-up">Milestones That <em>Define</em> Us
+                        </h2>
+                    </div>
+                    <div class="timeline">
+                        <div class="timeline__item reveal-up" data-delay="0">
+                            <div class="timeline__dot"></div>
+                            <div class="timeline__content">
+                                <span class="timeline__year">2012</span>
+                                <h3>The Beginning</h3>
+                                <p>Started as a small home-based catering service in Bankura with a team of 5 passionate
+                                    cooks.</p>
+                            </div>
+                        </div>
+                        <div class="timeline__item reveal-up" data-delay="100">
+                            <div class="timeline__dot"></div>
+                            <div class="timeline__content">
+                                <span class="timeline__year">2015</span>
+                                <h3>First Big Wedding</h3>
+                                <p>Catered our first 500+ guest wedding, establishing our reputation for handling
+                                    large-scale events.</p>
+                            </div>
+                        </div>
+                        <div class="timeline__item reveal-up" data-delay="200">
+                            <div class="timeline__dot"></div>
+                            <div class="timeline__content">
+                                <span class="timeline__year">2018</span>
+                                <h3>FSSAI Certification</h3>
+                                <p>Achieved FSSAI certification, upgrading our kitchen infrastructure to professional
+                                    standards.</p>
+                            </div>
+                        </div>
+                        <div class="timeline__item reveal-up" data-delay="300">
+                            <div class="timeline__dot"></div>
+                            <div class="timeline__content">
+                                <span class="timeline__year">2021</span>
+                                <h3>Multi-Cuisine Expansion</h3>
+                                <p>Expanded our menu to include North Indian, Chinese, and Continental cuisines with
+                                    specialist chefs.</p>
+                            </div>
+                        </div>
+                        <div class="timeline__item reveal-up" data-delay="400">
+                            <div class="timeline__dot"></div>
+                            <div class="timeline__content">
+                                <span class="timeline__year">2024</span>
+                                <h3>1500+ Events Milestone</h3>
+                                <p>Crossed 1500 successfully catered events with a team of 50+ professionals and a
+                                    state-of-the-art kitchen.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section section--team">
+                <div class="container">
+                    <div class="section-header section-header--center">
+                        <div class="section-label section-label--center reveal-up">
+                            <span class="section-label__line"></span>
+                            Our Team
+                            <span class="section-label__line"></span>
+                        </div>
+                        <h2 class="section-title section-title--center reveal-up">The People Behind <em>Your Feast</em>
+                        </h2>
+                    </div>
+                    <div class="team-grid">
+                        <div class="team-card reveal-up" data-delay="0">
+                            <div class="team-card__img">
+                                <img src="https://miro.medium.com/v2/resize:fit:1400/0*9Deplex9Tnnl5oxe.jpg"
+                                    alt="Head Chef" loading="lazy">
+                            </div>
+                            <div class="team-card__info">
+                                <h3>Subrata Das</h3>
+                                <span>Head Chef & Founder</span>
+                                <p>25+ years of culinary expertise specializing in traditional Bengali cuisine.</p>
+                            </div>
+                        </div>
+                        <div class="team-card reveal-up" data-delay="100">
+                            <div class="team-card__img">
+                                <img src="https://i.pinimg.com/736x/50/b5/e6/50b5e64f0d561424257bfb420c5bc9e2.jpg"
+                                    alt="Sous Chef" loading="lazy">
+                            </div>
+                            <div class="team-card__info">
+                                <h3>Rina Mukherjee</h3>
+                                <span>Sous Chef — Desserts</span>
+                                <p>Master of Bengali sweets and continental desserts with 15 years experience.</p>
+                            </div>
+                        </div>
+                        <div class="team-card reveal-up" data-delay="200">
+                            <div class="team-card__img">
+                                <img src="https://s3.tutoroo.co/TUTOROO-connects-you-with-Sudeb,-Bengali-tutor-in-Kolkata-674984a48b699.jpg"
+                                    alt="Event Manager" loading="lazy">
+                            </div>
+                            <div class="team-card__info">
+                                <h3>Debashis Roy</h3>
+                                <span>Event Manager</span>
+                                <p>Expert in logistics and event coordination ensuring seamless execution.</p>
+                            </div>
+                        </div>
+                        <div class="team-card reveal-up" data-delay="300">
+                            <div class="team-card__img">
+                                <img src="https://c.superprof.com/i/m/40429498/600/20260108160315/40429498.webp"
+                                    alt="Commis Chef" loading="lazy">
+                            </div>
+                            <div class="team-card__info">
+                                <h3>Amit Pal</h3>
+                                <span>Head — Live Counters</span>
+                                <p>Specialist in live chaat, tandoor, and dosa stations with theatrical flair.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SERVICES PAGE ==================== -->
+        <section class="page" id="services" data-page="services">
+            <div class="page-hero page-hero--services">
+                <div class="page-hero__bg">
+                    <img src="https://www.gharoacatering.com/wp-content/uploads/elementor/thumbs/wedding-catering-services-in-kolkata-with-gharoa-catering--quanbfx0kmclt684kuga98adjzhzhmetgjaulol0fk.jpg"
+                        alt="" loading="lazy">
+                    <div class="page-hero__overlay"></div>
+                </div>
+                <div class="page-hero__content">
+                    <div class="section-label section-label--center section-label--light reveal-up">
+                        <span class="section-label__line"></span>
+                        Our Services
+                        <span class="section-label__line"></span>
+                    </div>
+                    <h1 class="page-hero__title reveal-up">Catering Excellence <em>Redefined</em></h1>
+                    <p class="page-hero__desc reveal-up">Comprehensive catering solutions for every occasion, every
+                        scale, every palate.</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="container">
+                    <div class="services-full-grid">
+                        <div class="service-full-card reveal-up" data-delay="0">
+                            <div class="service-full-card__img">
+                                <img src="https://divinecaterers.in/wp-content/uploads/2024/04/image5-1.webp"
+                                    alt="Wedding Catering" loading="lazy">
+                            </div>
+                            <div class="service-full-card__content">
+                                <div class="service-full-card__num">01</div>
+                                <h3>Wedding Catering</h3>
+                                <p>From gaye holud to reception — complete wedding catering with traditional Bengali
+                                    spread, live counters, dessert stations, and impeccable table presentation. We
+                                    handle 100 to 5000+ guests with equal finesse.</p>
+                                <ul class="service-full-card__list">
+                                    <li><i class="fas fa-check"></i> Traditional Bengali Biyayer Khabar</li>
+                                    <li><i class="fas fa-check"></i> Multi-Cuisine Wedding Menus</li>
+                                    <li><i class="fas fa-check"></i> Live Chaat & Tandoor Counters</li>
+                                    <li><i class="fas fa-check"></i> Dessert & Sweet Stations</li>
+                                </ul>
+                                <a href="#wedding" class="btn btn--primary magnetic-btn" data-nav="wedding">
+                                    <span>Learn More</span>
+                                    <i class="fas fa-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="service-full-card service-full-card--reverse reveal-up" data-delay="100">
+                            <div class="service-full-card__img">
+                                <img src="https://truptigroup.in/wp-content/uploads/2025/01/DSC00323-scaled.webp"
+                                    alt="Corporate Catering" loading="lazy">
+                            </div>
+                            <div class="service-full-card__content">
+                                <div class="service-full-card__num">02</div>
+                                <h3>Corporate Events</h3>
+                                <p>Professional catering for board meetings, conferences, product launches, annual days,
+                                    and team celebrations. Punctual, polished, and perfectly portioned.</p>
+                                <ul class="service-full-card__list">
+                                    <li><i class="fas fa-check"></i> Box Meals & Working Lunches</li>
+                                    <li><i class="fas fa-check"></i> Conference Buffet Setups</li>
+                                    <li><i class="fas fa-check"></i> Tea & Snack Arrangements</li>
+                                    <li><i class="fas fa-check"></i> Custom Branding on Setups</li>
+                                </ul>
+                                <a href="#corporate" class="btn btn--primary magnetic-btn" data-nav="corporate">
+                                    <span>Learn More</span>
+                                    <i class="fas fa-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="service-full-card reveal-up" data-delay="200">
+                            <div class="service-full-card__img">
+                                <img src="https://www.benaresnj.com/wp-content/uploads/2024/05/56677.jpg"
+                                    alt="Private Party Catering" loading="lazy">
+                            </div>
+                            <div class="service-full-card__content">
+                                <div class="service-full-card__num">03</div>
+                                <h3>Private Parties</h3>
+                                <p>Birthday celebrations, anniversaries, housewarmings, naming ceremonies — intimate or
+                                    grand, we create menus that match your party's personality.</p>
+                                <ul class="service-full-card__list">
+                                    <li><i class="fas fa-check"></i> Custom Theme-Based Menus</li>
+                                    <li><i class="fas fa-check"></i> Kids' Special Menu Options</li>
+                                    <li><i class="fas fa-check"></i> Cake & Pastry Coordination</li>
+                                    <li><i class="fas fa-check"></i> Intimate Dinner Parties</li>
+                                </ul>
+                                <a href="#parties" class="btn btn--primary magnetic-btn" data-nav="parties">
+                                    <span>Learn More</span>
+                                    <i class="fas fa-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="service-full-card service-full-card--reverse reveal-up" data-delay="300">
+                            <div class="service-full-card__img">
+                                <img src="https://www.thetamarindtree.in/wp-content/uploads/2024/07/DSC05876-scaled.jpg"
+                                    alt="Traditional Ceremony Catering" loading="lazy">
+                            </div>
+                            <div class="service-full-card__content">
+                                <div class="service-full-card__num">04</div>
+                                <h3>Traditional Ceremonies</h3>
+                                <p>Pujas, annaprashan, shraddh, and other religious ceremonies — pure vegetarian or as
+                                    per tradition, prepared with devotion and authenticity.</p>
+                                <ul class="service-full-card__list">
+                                    <li><i class="fas fa-check"></i> Puja Bhog Preparation</li>
+                                    <li><i class="fas fa-check"></i> Annaprashan Ceremonies</li>
+                                    <li><i class="fas fa-check"></i> Traditional Bhog Spread</li>
+                                    <li><i class="fas fa-check"></i> Community Feasts</li>
+                                </ul>
+                                <a href="#booking" class="btn btn--primary magnetic-btn" data-nav="booking">
+                                    <span>Book Now</span>
+                                    <i class="fas fa-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="service-full-card reveal-up" data-delay="400">
+                            <div class="service-full-card__img">
+                                <img src="https://5.imimg.com/data5/SELLER/Default/2024/6/425929432/CN/NP/YS/34325648/outdoor-catering-service.jpg"
+                                    alt="Outdoor Catering" loading="lazy">
+                            </div>
+                            <div class="service-full-card__content">
+                                <div class="service-full-card__num">05</div>
+                                <h3>Outdoor & Destination</h3>
+                                <p>Fully equipped mobile kitchen setups for outdoor venues, farmhouses, and destination
+                                    events. We bring the complete kitchen to your location.</p>
+                                <ul class="service-full-card__list">
+                                    <li><i class="fas fa-check"></i> Mobile Kitchen Setup</li>
+                                    <li><i class="fas fa-check"></i> Farm & Garden Events</li>
+                                    <li><i class="fas fa-check"></i> Destination Wedding Support</li>
+                                    <li><i class="fas fa-check"></i> All Weather Arrangements</li>
+                                </ul>
+                                <a href="#booking" class="btn btn--primary magnetic-btn" data-nav="booking">
+                                    <span>Book Now</span>
+                                    <i class="fas fa-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="service-full-card service-full-card--reverse reveal-up" data-delay="500">
+                            <div class="service-full-card__img">
+                                <img src="https://thumbs.dreamstime.com/b/indian-food-feast-spread-curries-rice-naan-bread-indian-food-feast-spread-curries-rice-naan-bread-dynamic-339507050.jpg"
+                                    alt="Custom Menu Design" loading="lazy">
+                            </div>
+                            <div class="service-full-card__content">
+                                <div class="service-full-card__num">06</div>
+                                <h3>Custom Menu Design</h3>
+                                <p>Work directly with our head chef to create a bespoke menu that reflects your taste,
+                                    dietary needs, and event theme. From fusion to traditional — anything is possible.
+                                </p>
+                                <ul class="service-full-card__list">
+                                    <li><i class="fas fa-check"></i> Chef Consultation Sessions</li>
+                                    <li><i class="fas fa-check"></i> Tasting Sessions Included</li>
+                                    <li><i class="fas fa-check"></i> Dietary Customizations</li>
+                                    <li><i class="fas fa-check"></i> Fusion Menu Creation</li>
+                                </ul>
+                                <a href="#booking" class="btn btn--primary magnetic-btn" data-nav="booking">
+                                    <span>Book Now</span>
+                                    <i class="fas fa-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section section--process">
+                <div class="container">
+                    <div class="section-header section-header--center">
+                        <div class="section-label section-label--center reveal-up">
+                            <span class="section-label__line"></span>
+                            How It Works
+                            <span class="section-label__line"></span>
+                        </div>
+                        <h2 class="section-title section-title--center reveal-up">Our Simple <em>Process</em></h2>
+                    </div>
+                    <div class="process-steps">
+                        <div class="process-step reveal-up" data-delay="0">
+                            <div class="process-step__num">01</div>
+                            <div class="process-step__connector"></div>
+                            <h3>Consultation</h3>
+                            <p>Share your event details, preferences, and budget. We listen to understand your vision.
+                            </p>
+                        </div>
+                        <div class="process-step reveal-up" data-delay="150">
+                            <div class="process-step__num">02</div>
+                            <div class="process-step__connector"></div>
+                            <h3>Menu Curation</h3>
+                            <p>Our chef designs a custom menu. You get a tasting session to finalize dishes.</p>
+                        </div>
+                        <div class="process-step reveal-up" data-delay="300">
+                            <div class="process-step__num">03</div>
+                            <div class="process-step__connector"></div>
+                            <h3>Planning</h3>
+                            <p>Logistics, setup, staffing — every detail is mapped out and confirmed with you.</p>
+                        </div>
+                        <div class="process-step reveal-up" data-delay="450">
+                            <div class="process-step__num">04</div>
+                            <h3>Execution</h3>
+                            <p>Our team arrives, sets up, and delivers a flawless culinary experience on your big day.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== MENU PAGE ==================== -->
+        <section class="page" id="menu" data-page="menu">
+            <div class="page-hero page-hero--menu">
+                <div class="page-hero__bg">
+                    <img src="https://www.weddingbellcaterer.com/wp-content/uploads/2023/02/caterers-kolkata-west-bengal.jpg"
+                        alt="" loading="lazy">
+                    <div class="page-hero__overlay"></div>
+                </div>
+                <div class="page-hero__content">
+                    <div class="section-label section-label--center section-label--light reveal-up">
+                        <span class="section-label__line"></span>
+                        Our Menu
+                        <span class="section-label__line"></span>
+                    </div>
+                    <h1 class="page-hero__title reveal-up">A Symphony of <em>Flavors</em></h1>
+                    <p class="page-hero__desc reveal-up">Explore our extensive menu featuring authentic Bengali
+                        specialties and global cuisines.</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="container">
+                    <div class="menu-filter reveal-up">
+                        <button class="menu-filter__btn active" data-filter="all">All</button>
+                        <button class="menu-filter__btn" data-filter="starters">Starters</button>
+                        <button class="menu-filter__btn" data-filter="main-course">Main Course</button>
+                        <button class="menu-filter__btn" data-filter="rice-breads">Rice & Breads</button>
+                        <button class="menu-filter__btn" data-filter="desserts">Desserts</button>
+                        <button class="menu-filter__btn" data-filter="beverages">Beverages</button>
+                    </div>
+                    <div class="menu-grid" id="menuGrid">
+                        <!-- Starters -->
+                        <div class="menu-item" data-category="starters">
+                            <div class="menu-item__img"><img
+                                    src="https://yummyfoodmadeeasy.wordpress.com/wp-content/uploads/2012/08/img_2127.jpg"
+                                    alt="Beguni" loading="lazy"></div>
+                            <div class="menu-item__content">
+                                <div class="menu-item__top">
+                                    <h3>Beguni</h3><span class="menu-item__tag menu-item__tag--veg"><i
+                                            class="fas fa-circle"></i> Veg</span>
+                                </div>
+                                <p>Crispy eggplant fritters coated in spiced gram flour batter — a Bengali classic.</p>
+                            </div>
+                        </div>
+                        <div class="menu-item" data-category="starters">
+                            <div class="menu-item__img"><img
+                                    src="https://www.cookinwithmima.com/wp-content/uploads/2023/12/chicken-pakora.jpg"
+                                    alt="Chicken Pakora" loading="lazy"></div>
+                            <div class="menu-item__content">
+                                <div class="menu-item__top">
+                                    <h3>Chicken Pakora</h3><span class="menu-item__tag menu-item__tag--nonveg"><i
+                                            class="fas fa-circle"></i> Non-Veg</span>
+                                </div>
+                                <p>Juicy chicken pieces marinated in spiced yogurt, deep-fried to golden perfection.</p>
+                            </div>
+                        </div>
+                        <div class="menu-item" data-category="starters">
+                            <div class="menu-item__img"><img
+                                    src="https://tiffinandteaofficial.com/wp-content/uploads/2024/04/Untitled-1-1.jpg"
+                                    alt="Fish Fry" loading="lazy"></div>
+                            <div class="menu-item__content">
+                                <div class="menu-item__top">
+                                    <h3>Machher Bhaaja</h3><span class="menu-item__tag menu-item__tag--nonveg"><i
+                                            class="fas fa-circle"></i> Non-Veg</span>
+                                </div>
+                                <p>Crispy fried fish marinated in turmeric, salt, and a hint of kalo jeera.</p>
+                            </div>
+                        </div>
+                        <div class="menu-item" data-category="starters">
+                            <div class="menu-item__img"><img
+                                    src="https://cookifi.com/blog/wp-content/uploads/2017/03/Holiblog1.jpg"
+                                    alt="Live Chaat Counter" loading="lazy"></div>
+                            <div class="menu-item__content">
+                                <div class="menu-item__top">
+                                    <h3>Live Chaat Counter</h3><span class="menu-item__tag menu-item__tag--veg"><i
+                                            class="fas fa-circle"></i> Veg</span>
+                                </div>
+                                <p>Aloo Kabli, Ghugni, Pani Puri, Dahi Puri — prepared live at your event.</p>
+                            </div>
+                        </div>
+                        <div class="menu-item" data-category="starters">
+                            <div class="menu-item__img"><img
+                                    src="https://static01.nyt.com/images/2019/09/25/dining/aw-lamb-kebabs/aw-lamb-kebabs-threeByTwoMediumAt2X.jpg"
+                                    alt="Seekh Kebab" loading="lazy"></div>
+                            <div class="menu-item__content">
+                                <div class="menu-item__top">
+                                    <h3>Seekh Kebab</h3><span class="menu-item__tag menu-item__tag--nonveg"><i
+                                            class="fas fa-circle"></i> Non-Veg</span>
+                                </div>
+                                <p>Grilled minced meat kebabs with aromatic spices, served with mint chutney.</p>
+                            </div>
+                        </div>
+                        <div class="menu-item" data-category="starters">
+                            <div class="menu-item__img"><img
+                                    src="https://www.elmundoeats.com/wp-content/uploads/2024/02/Crispy-spring-rolls.jpg"
+                                    alt="Spring Rolls" loading="lazy"></div>
+                            <div class="menu-item__content">
+                                <div class="menu-item__top">
+                                    <h3>Spring Rolls</h3><span class="menu-item__tag menu-item__tag--veg"><i
+                                            class="fas fa-circle"></i> Veg</span>
+                                </div>
+                                <p>Crispy vegetable spring rolls with a perfectly seasoned filling.</p>
+                            </div>
+                        </div>
+                        <!-- Main Course -->
+                        <div class="menu-item" data-category="main-course">
+                            <div class="menu-item__img"><img
+                                    src="https://foodmahal.in/wp-content/uploads/2024/10/Kosha-mangsho-mutton.jpeg"
+                                    alt="Mutton Kosha" loading="lazy"></div>
+                            <div class="menu-item__content">
+                                <div class="menu-item__top">
+                                    <h3>Mutton Kosha Mangsho</h3><span class="menu-item__tag menu-item__tag--nonveg"><i
+                                            class="fas fa-circle"></i> Non-Veg</span>
+                                </div>
+                                <p>Slow-cooked mutton in a deeply spiced onion-ginger gravy. The crown jewel of Bengali
+                                    cuisine.</p>
+                                <div class="menu-item__badge">Signature</div>
+                            </div>
+                        </div>
+                        <div class="menu-item" data-category="main-course">
+                            <div class="menu-item__img"><img
+                                    src="https://www.whiskaffair.com/wp-content/uploads/2021/10/Andhra-Chicken-Curry-2-3.jpg"
+                                    alt="Chicken Curry" loading="lazy"></div>
+                            <div class="menu-item__content">
+                                <div class="menu-item__top">
+                                    <h3>Murgir Jhol</h3><span class="menu-item__tag menu-item__tag--nonveg"><i
+                                            class="fas fa-circle"></i> Non-Veg</span>
+                                </div>
+                                <p>Light yet flavorful Bengali chicken curry with potatoes and aromatic spices.</p>
+                            </div>
+                        </div>
+                        <div class="menu-item" data-category="main-course">
+                            <div class="menu-item__img"><img
+                                    src="https://sinfullyspicy.com/wp-content/uploads/2021/02/14.jpg" alt="Machher Jhol"
+                                    loading="lazy"></div>
+                            <div class="menu-item__content">
+                                <div class="menu-item__top">
+                                    <h3>Macher Jhol</h3><span class="menu-item__tag menu-item__tag--nonveg"><i
+                                            class="fas fa-circle"></i> Non-Veg</span>
+                                </div>
+                                <p>Fish cooked in a light mustard-turmeric broth with vegetables. Comfort in a bowl.</p>
+                            </div>
+                        </div>
+                        <div class="menu-item" data-category="main-course">
+                            <div class="menu-item__img"><img
+                                    src="https://instamart-media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,h_960,w_960//InstamartAssets/2/Cholar_Dal.webp"
+                                    alt="Dal" loading="lazy"></div>
+                            <div class="menu-item__content">
+                                <div class="menu-item__top">
+                                    <h3>Musur Dal & Cholar Dal</h3><span class="menu-item__tag menu-item__tag--veg"><i
+                                            class="fas fa-circle"></i> Veg</span>
+                                </div>
+                                <p>Red lentil soup and Bengal gram dal with coconut — essential companions to rice.</p>
+                            </div>
+                        </div>
+                        <div class="menu-item" data-category="main-course">
+                            <div class="menu-item__img"><img
+                                    src="https://myfoodstory.com/wp-content/uploads/2021/07/restaurant-style-paneer-butter-masala-2-500x500.jpg"
+                                    alt="Paneer Dish" loading="lazy"></div>
+                            <div class="menu-item__content">
+                                <div class="menu-item__top">
+                                    <h3>Paneer Butter Masala</h3><span class="menu-item__tag menu-item__tag--veg"><i
+                                            class="fas fa-circle"></i> Veg</span>
+                                </div>
+                                <p>Soft paneer cubes in a rich, creamy tomato-based gravy with butter and cream.</p>
+                            </div>
+                        </div>
+                        <div class="menu-item" data-category="main-course">
+                            <div class="menu-item__img"><img
+                                    src="https://images.slurrp.com/prod/recipe_images/transcribe/main%20course/Chingri-Malai-Curry.webp"
+                                    alt="Prawn Malai Curry" loading="lazy"></div>
+                            <div class="menu-item__content">
+                                <div class="menu-item__top">
+                                    <h3>Chingri Macher Malai Curry</h3><span
+                                        class="menu-item__tag menu-item__tag--nonveg"><i class="fas fa-circle"></i>
+                                        Non-Veg</span>
+                                </div>
+                                <p>Prawns in a luscious coconut milk gravy — a Bengali delicacy for special occasions.
+                                </p>
+                                <div class="menu-item__badge">Premium</div>
+                            </div>
+                        </div>
+                        <!-- Rice & Breads -->
+                        <div class="menu-item" data-category="rice-breads">
+                            <div class="menu-item__img"><img
+                                    src="https://www.loveandotherspices.com/wp-content/uploads/2021/12/BasmatiRice-Featured.jpg"
+                                    alt="Steamed Rice" loading="lazy"></div>
+                            <div class="menu-item__content">
+                                <div class="menu-item__top">
+                                    <h3>Steamed Rice (Bhaat)</h3><span class="menu-item__tag menu-item__tag--veg"><i
+                                            class="fas fa-circle"></i> Veg</span>
+                                </div>
+                                <p>Perfectly cooked Gobindobhog or Basmati rice — the foundation of every Bengali meal.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="menu-item" data-category="rice-breads">
+                            <div class="menu-item__img"><img
+                                    src="https://upload.wikimedia.org/wikipedia/commons/1/1a/Kolkata_mutton_biryani.jpg"
+                                    alt="Biryani" loading="lazy"></div>
+                            <div class="menu-item__content">
+                                <div class="menu-item__top">
+                                    <h3>Kolkata-Style Biryani</h3><span class="menu-item__tag menu-item__tag--nonveg"><i
+                                            class="fas fa-circle"></i> Non-Veg</span>
+                                </div>
+                                <p>Aromatic rice with tender meat, potatoes, and whole spices — the iconic Kolkata
+                                    style.</p>
+                                <div class="menu-item__badge">Signature</div>
+                            </div>
+                        </div>
+                        <div class="menu-item" data-category="rice-breads">
+                            <div class="menu-item__img"><img
+                                    src="https://lh3.googleusercontent.com/proxy/rSE-U2R2JEfpHTqCL0-MnYROMcrDW6X9BDcItCqNbahvZhXHEewXzM1mEbAxxGwzqjYh-5PW8mIqBEcezKHd6-M9syBPB7I"
+                                    alt="Pulao" loading="lazy"></div>
+                            <div class="menu-item__content">
+                                <div class="menu-item__top">
+                                    <h3>Mishti Pulao</h3><span class="menu-item__tag menu-item__tag--veg"><i
+                                            class="fas fa-circle"></i> Veg</span>
+                                </div>
+                                <p>Sweet aromatic rice with raisins, cashews, and whole spices — a Bengali wedding
+                                    essential.</p>
+                            </div>
+                        </div>
+                        <div class="menu-item" data-category="rice-breads">
+                            <div class="menu-item__img"><img
+                                    src="https://indiacuisine.net/cdn/shop/articles/9a867dfbfd39e5bdc9f1211a5cf16d47.jpg?v=1695042968"
+                                    alt="Luchi" loading="lazy"></div>
+                            <div class="menu-item__content">
+                                <div class="menu-item__top">
+                                    <h3>Luchi</h3><span class="menu-item__tag menu-item__tag--veg"><i
+                                            class="fas fa-circle"></i> Veg</span>
+                                </div>
+                                <p>Deep-fried puffed bread made from refined flour — fluffy, crispy, and irresistible.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="menu-item" data-category="rice-breads">
+                            <div class="menu-item__img"><img
+                                    src="https://foodess.com/wp-content/uploads/2023/02/Butter-Naan-Recipe-4-819x1024.jpg"
+                                    alt="Paratha" loading="lazy"></div>
+                            <div class="menu-item__content">
+                                <div class="menu-item__top">
+                                    <h3>Paratha & Naan</h3><span class="menu-item__tag menu-item__tag--veg"><i
+                                            class="fas fa-circle"></i> Veg</span>
+                                </div>
+                                <p>Flaky layered parathas and soft tandoor-baked naan — from our live tandoor counter.
+                                </p>
+                            </div>
+                        </div>
+                        <!-- Desserts -->
+                        <div class="menu-item" data-category="desserts">
+                            <div class="menu-item__img"><img
+                                    src="https://www.awesomecuisine.com/wp-content/uploads/2014/10/rasgulla.jpg"
+                                    alt="Rasgulla" loading="lazy"></div>
+                            <div class="menu-item__content">
+                                <div class="menu-item__top">
+                                    <h3>Rasgulla</h3><span class="menu-item__tag menu-item__tag--veg"><i
+                                            class="fas fa-circle"></i> Veg</span>
+                                </div>
+                                <p>Soft, spongy cottage cheese balls soaked in light sugar syrup — Bengal's gift to the
+                                    world.</p>
+                            </div>
+                        </div>
+                        <div class="menu-item" data-category="desserts">
+                            <div class="menu-item__img"><img
+                                    src="https://www.sugarfree-india.com/wp-content/uploads/2025/12/sugar-free-sandesh-recipe.webp"
+                                    alt="Sandesh" loading="lazy"></div>
+                            <div class="menu-item__content">
+                                <div class="menu-item__top">
+                                    <h3>Sandesh</h3><span class="menu-item__tag menu-item__tag--veg"><i
+                                            class="fas fa-circle"></i> Veg</span>
+                                </div>
+                                <p>Delicate milk-based sweet in various flavors — nolen gur, pistachio, rose, and
+                                    chocolate.</p>
+                                <div class="menu-item__badge">House Special</div>
+                            </div>
+                        </div>
+                        <div class="menu-item" data-category="desserts">
+                            <div class="menu-item__img"><img src="https://static.toiimg.com/photo/71244425.cms"
+                                    alt="Payesh" loading="lazy"></div>
+                            <div class="menu-item__content">
+                                <div class="menu-item__top">
+                                    <h3>Payesh (Kheer)</h3><span class="menu-item__tag menu-item__tag--veg"><i
+                                            class="fas fa-circle"></i> Veg</span>
+                                </div>
+                                <p>Creamy rice pudding with milk, sugar, raisins, and cardamom — made with love.</p>
+                            </div>
+                        </div>
+                        <div class="menu-item" data-category="desserts">
+                            <div class="menu-item__img"><img
+                                    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQxP413i8a4klz_aZVJaRX1RHIwWtDU7IFFbw&s"
+                                    alt="Gulab Jamun" loading="lazy"></div>
+                            <div class="menu-item__content">
+                                <div class="menu-item__top">
+                                    <h3>Gulab Jamun</h3><span class="menu-item__tag menu-item__tag--veg"><i
+                                            class="fas fa-circle"></i> Veg</span>
+                                </div>
+                                <p>Golden deep-fried milk solids soaked in rose-cardamom sugar syrup.</p>
+                            </div>
+                        </div>
+                        <!-- Beverages -->
+                        <div class="menu-item" data-category="beverages">
+                            <div class="menu-item__img"><img
+                                    src="https://cdn.shopify.com/s/files/1/0758/6929/0779/files/Masala_Tea_-_Annams_Recipes_Shop_2_480x480.jpg?v=1732347934"
+                                    alt="Masala Chai" loading="lazy"></div>
+                            <div class="menu-item__content">
+                                <div class="menu-item__top">
+                                    <h3>Masala Chai</h3><span class="menu-item__tag menu-item__tag--veg"><i
+                                            class="fas fa-circle"></i> Veg</span>
+                                </div>
+                                <p>Rich Indian tea brewed with cardamom, ginger, and cloves — served fresh and hot.</p>
+                            </div>
+                        </div>
+                        <div class="menu-item" data-category="beverages">
+                            <div class="menu-item__img"><img
+                                    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRlSlQ45vH_JReiUTNXyYvVMwW6Lb5G05fLRA&s"
+                                    alt="Mango Lassi" loading="lazy"></div>
+                            <div class="menu-item__content">
+                                <div class="menu-item__top">
+                                    <h3>Mango Lassi</h3><span class="menu-item__tag menu-item__tag--veg"><i
+                                            class="fas fa-circle"></i> Veg</span>
+                                </div>
+                                <p>Thick and creamy yogurt-based mango shake — a refreshing summer favorite.</p>
+                            </div>
+                        </div>
+                        <div class="menu-item" data-category="beverages">
+                            <div class="menu-item__img"><img
+                                    src="https://www.milkmaid.in/sites/default/files/2024-05/Cold-Coffee-335x300.jpg"
+                                    alt="Cold Coffee" loading="lazy"></div>
+                            <div class="menu-item__content">
+                                <div class="menu-item__top">
+                                    <h3>Cold Coffee</h3><span class="menu-item__tag menu-item__tag--veg"><i
+                                            class="fas fa-circle"></i> Veg</span>
+                                </div>
+                                <p>Chilled blended coffee with cream — perfect for evening events.</p>
+                            </div>
+                        </div>
+                        <div class="menu-item" data-category="beverages">
+                            <div class="menu-item__img"><img
+                                    src="https://www.news-medical.net/image-handler/picture/2018/4/shutterstock_1By_stockcreations.jpg"
+                                    alt="Fresh Juice" loading="lazy"></div>
+                            <div class="menu-item__content">
+                                <div class="menu-item__top">
+                                    <h3>Fresh Fruit Juices</h3><span class="menu-item__tag menu-item__tag--veg"><i
+                                            class="fas fa-circle"></i> Veg</span>
+                                </div>
+                                <p>Seasonal fresh fruit juices — orange, watermelon, mixed fruit, and more.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-note reveal-up">
+                        <p><i class="fas fa-info-circle"></i> This is a representative menu. All menus are fully
+                            customizable based on your event, budget, and preferences. Contact us for a personalized
+                            menu proposal.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== WEDDING PAGE ==================== -->
+        <section class="page" id="wedding" data-page="wedding">
+            <div class="page-hero page-hero--wedding">
+                <div class="page-hero__bg">
+                    <img src="https://cdn0.weddingwire.in/article/6150/original/1280/jpg/120516-bengali-weddings-lmp-weddings.jpeg"
+                        alt="" loading="lazy">
+                    <div class="page-hero__overlay"></div>
+                </div>
+                <div class="page-hero__content">
+                    <div class="section-label section-label--center section-label--light reveal-up">
+                        <span class="section-label__line"></span>
+                        Wedding Catering
+                        <span class="section-label__line"></span>
+                    </div>
+                    <h1 class="page-hero__title reveal-up">Your Dream Wedding <em>Feast</em></h1>
+                    <p class="page-hero__desc reveal-up">Magnificent wedding catering that turns your celebration into a
+                        legendary culinary experience.</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="container">
+                    <div class="wedding-intro reveal-up">
+                        <h2 class="section-title">Making Your <em>Big Day</em> Deliciously Unforgettable</h2>
+                        <p>At The Friends Caterer, we understand that wedding food is not just a meal — it's a
+                            reflection of your family's hospitality, a conversation starter, and often the most
+                            remembered part of the celebration. Our wedding catering service is designed to deliver a
+                            royal dining experience that honors tradition while impressing the modern palate.</p>
+                    </div>
+
+                    <div class="ceremony-grid">
+                        <div class="ceremony-card reveal-up" data-delay="0">
+                            <div class="ceremony-card__img">
+                                <img src="https://picsum.photos/seed/haldi-ceremony/600/400.jpg" alt="Gaye Holud"
+                                    loading="lazy">
+                            </div>
+                            <div class="ceremony-card__content">
+                                <h3>Gaye Holud (Haldi)</h3>
+                                <p>Light snacks, sweets, and refreshments perfect for the vibrant pre-wedding ceremony.
+                                    Includes traditional mishti, finger foods, and beverages.</p>
+                            </div>
+                        </div>
+                        <div class="ceremony-card reveal-up" data-delay="100">
+                            <div class="ceremony-card__img">
+                                <img src="https://picsum.photos/seed/wedding-reception-night/600/400.jpg"
+                                    alt="Wedding Reception" loading="lazy">
+                            </div>
+                            <div class="ceremony-card__content">
+                                <h3>Wedding Reception</h3>
+                                <p>The grand feast — complete Bengali biyayer khabar with 20+ items, live counters,
+                                    dessert stations, and premium table presentation.</p>
+                            </div>
+                        </div>
+                        <div class="ceremony-card reveal-up" data-delay="200">
+                            <div class="ceremony-card__img">
+                                <img src="https://picsum.photos/seed/morning-breakfast-event/600/400.jpg"
+                                    alt="Morning Breakfast" loading="lazy">
+                            </div>
+                            <div class="ceremony-card__content">
+                                <h3>Morning After Breakfast</h3>
+                                <p>Post-wedding breakfast for the family and guests — luchi-aloo dum, halwa, chai, and
+                                    hearty morning favorites.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="wedding-features reveal-up">
+                        <div class="wedding-feature">
+                            <i class="fas fa-utensils"></i>
+                            <h4>20-40 Item Menu</h4>
+                            <p>Extensive spreads from traditional Bengali to multi-cuisine</p>
+                        </div>
+                        <div class="wedding-feature">
+                            <i class="fas fa-fire-burner"></i>
+                            <h4>Live Counters</h4>
+                            <p>Chaats, tandoor, dosa, biryani, and more — prepared live</p>
+                        </div>
+                        <div class="wedding-feature">
+                            <i class="fas fa-cake-candles"></i>
+                            <h4>Dessert Station</h4>
+                            <p>Dedicated sweet counter with 8-12 varieties</p>
+                        </div>
+                        <div class="wedding-feature">
+                            <i class="fas fa-chair"></i>
+                            <h4>Premium Setup</h4>
+                            <p>Elegant buffet setup with linen, florals, and signage</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== CORPORATE PAGE ==================== -->
+        <section class="page" id="corporate" data-page="corporate">
+            <div class="page-hero page-hero--corporate">
+                <div class="page-hero__bg">
+                    <img src="https://the-garden.in/wp-content/uploads/2024/07/Meeting-Lunch-Box.webp" alt=""
+                        loading="lazy">
+                    <div class="page-hero__overlay"></div>
+                </div>
+                <div class="page-hero__content">
+                    <div class="section-label section-label--center section-label--light reveal-up">
+                        <span class="section-label__line"></span>
+                        Corporate Catering
+                        <span class="section-label__line"></span>
+                    </div>
+                    <h1 class="page-hero__title reveal-up">Professional <em>Corporate</em> Catering</h1>
+                    <p class="page-hero__desc reveal-up">Polished, punctual, and perfectly portioned catering for the
+                        business world.</p>
+                </div>
+            </div>
+            <div class="section">
+                <div class="container">
+                    <div class="corporate-grid">
+                        <div class="corporate-card reveal-up" data-delay="0">
+                            <div class="corporate-card__icon"><i class="fas fa-briefcase"></i></div>
+                            <h3>Board Meetings & AGMs</h3>
+                            <p>Premium tea, snacks, and working lunches designed for formal settings with impeccable
+                                timing and presentation.</p>
+                        </div>
+                        <div class="corporate-card reveal-up" data-delay="100">
+                            <div class="corporate-card__icon"><i class="fas fa-microphone"></i></div>
+                            <h3>Conferences & Seminars</h3>
+                            <p>High-volume buffet setups for 50-2000 attendees with diverse menu options and efficient
+                                service flow.</p>
+                        </div>
+                        <div class="corporate-card reveal-up" data-delay="200">
+                            <div class="corporate-card__icon"><i class="fas fa-rocket"></i></div>
+                            <h3>Product Launches</h3>
+                            <p>Stylish canapés, themed food stations, and elegant presentations that match your brand's
+                                launch energy.</p>
+                        </div>
+                        <div class="corporate-card reveal-up" data-delay="300">
+                            <div class="corporate-card__icon"><i class="fas fa-users"></i></div>
+                            <h3>Annual Day Celebrations</h3>
+                            <p>Full-scale party catering with live counters, desserts, and fun food options for employee
+                                celebrations.</p>
+                        </div>
+                        <div class="corporate-card reveal-up" data-delay="400">
+                            <div class="corporate-card__icon"><i class="fas fa-box"></i></div>
+                            <h3>Box Meals</h3>
+                            <p>Individually packed, nutritionally balanced meals for off-site teams, field operations,
+                                and travel groups.</p>
+                        </div>
+                        <div class="corporate-card reveal-up" data-delay="500">
+                            <div class="corporate-card__icon"><i class="fas fa-mug-hot"></i></div>
+                            <h3>Tea & Snack Services</h3>
+                            <p>High-tea arrangements with cookies, sandwiches, samosas, and premium beverages for any
+                                corporate occasion.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PARTIES PAGE ==================== -->
+        <section class="page" id="parties" data-page="parties">
+            <div class="page-hero page-hero--parties">
+                <div class="page-hero__bg">
+                    <img src="https://www.omorganickitchen.com/wp-content/uploads/2023/08/corporate-catering-img3.jpg"
+                        alt="" loading="lazy">
+                    <div class="page-hero__overlay"></div>
+                </div>
+                <div class="page-hero__content">
+                    <div class="section-label section-label--center section-label--light reveal-up">
+                        <span class="section-label__line"></span>
+                        Private Parties
+                        <span class="section-label__line"></span>
+                    </div>
+                    <h1 class="page-hero__title reveal-up">Celebrate <em>Your Way</em></h1>
+                    <p class="page-hero__desc reveal-up">Customized catering for birthdays, anniversaries,
+                        housewarmings, and every special moment.</p>
+                </div>
+            </div>
+            <div class="section">
+                <div class="container">
+                    <div class="parties-grid">
+                        <div class="party-card reveal-up" data-delay="0">
+                            <div class="party-card__img">
+                                <img src="https://cdn.shopify.com/s/files/1/0531/3848/9523/files/IMG_20241027_133013242.jpg?v=1730699394"
+                                    alt="Birthday" loading="lazy">
+                                <div class="party-card__overlay">
+                                    <h3>Birthday Parties</h3>
+                                </div>
+                            </div>
+                            <div class="party-card__content">
+                                <p>From kids' theme parties with fun foods to milestone birthday dinners with gourmet
+                                    spreads — we make birthdays delicious.</p>
+                                <a href="#booking" class="btn btn--outline magnetic-btn" data-nav="booking"><span>Plan
+                                        Birthday</span><i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                        <div class="party-card reveal-up" data-delay="100">
+                            <div class="party-card__img">
+                                <img src="https://www.antaramresort.com/wp-content/uploads/2024/05/Birthday2.jpeg"
+                                    alt="Anniversary" loading="lazy">
+                                <div class="party-card__overlay">
+                                    <h3>Anniversaries</h3>
+                                </div>
+                            </div>
+                            <div class="party-card__content">
+                                <p>Celebrate your love story with an intimate dinner party or a grand celebration.
+                                    Romantic menus and elegant setups included.</p>
+                                <a href="#booking" class="btn btn--outline magnetic-btn" data-nav="booking"><span>Plan
+                                        Anniversary</span><i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                        <div class="party-card reveal-up" data-delay="200">
+                            <div class="party-card__img">
+                                <img src="https://www.wecaters.in/bangalore-catering-services/blog/images/small-gathering-catering-bangalore.jpg"
+                                    alt="Housewarming" loading="lazy">
+                                <div class="party-card__overlay">
+                                    <h3>Housewarming</h3>
+                                </div>
+                            </div>
+                            <div class="party-card__content">
+                                <p>Griha pravesh celebrations with traditional puja bhog and a festive feast for family
+                                    and friends.</p>
+                                <a href="#booking" class="btn btn--outline magnetic-btn" data-nav="booking"><span>Plan
+                                        Housewarming</span><i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== GALLERY PAGE ==================== -->
+        <section class="page" id="gallery" data-page="gallery">
+            <div class="page-hero page-hero--gallery">
+                <div class="page-hero__bg">
+                    <img src="https://content.jdmagicbox.com/comp/kolkata/h4/033pxx33.xx33.190902135134.b7h4/catalogue/laxmi-kitchen-new-town-kolkata-tiffin-services-xlv61qwnyt.jpg"
+                        alt="" loading="lazy">
+                    <div class="page-hero__overlay"></div>
+                </div>
+                <div class="page-hero__content">
+                    <div class="section-label section-label--center section-label--light reveal-up">
+                        <span class="section-label__line"></span>
+                        Gallery
+                        <span class="section-label__line"></span>
+                    </div>
+                    <h1 class="page-hero__title reveal-up">Visual <em>Stories</em></h1>
+                    <p class="page-hero__desc reveal-up">A glimpse into the events, food, and experiences we create.</p>
+                </div>
+            </div>
+            <div class="section">
+                <div class="container">
+                    <div class="gallery-filter reveal-up">
+                        <button class="gallery-filter__btn active" data-filter="all">All</button>
+                        <button class="gallery-filter__btn" data-filter="weddings">Weddings</button>
+                        <button class="gallery-filter__btn" data-filter="food">Food</button>
+                        <button class="gallery-filter__btn" data-filter="events">Events</button>
+                        <button class="gallery-filter__btn" data-filter="setup">Setup</button>
+                    </div>
+                    <div class="gallery-grid" id="galleryGrid">
+                        <div class="gallery-item" data-category="weddings" data-index="0">
+                            <img src="https://www.gharoacatering.com/wp-content/uploads/2024/11/gharoa-catering-the-best-caterer-in-kolkata.jpg"
+                                alt="Wedding buffet setup" loading="lazy">
+                            <div class="gallery-item__overlay"><i class="fas fa-expand"></i></div>
+                        </div>
+                        <div class="gallery-item gallery-item--tall" data-category="food" data-index="1">
+                            <img src="https://content.jdmagicbox.com/v2/comp/hyderabad/f2/040pxx40.xx40.240814202039.x7f2/catalogue/the-indian-plate-catering-pure-veg-hyderabad-caterers-tqrchxejqd.jpg"
+                                alt="Plated dish" loading="lazy">
+                            <div class="gallery-item__overlay"><i class="fas fa-expand"></i></div>
+                        </div>
+                        <div class="gallery-item" data-category="events" data-index="2">
+                            <img src="https://www.wecaters.in/bangalore-catering-services/blog/images/bestbangalorecaterers.jpg"
+                                alt="Corporate event" loading="lazy">
+                            <div class="gallery-item__overlay"><i class="fas fa-expand"></i></div>
+                        </div>
+                        <div class="gallery-item gallery-item--wide" data-category="setup" data-index="3">
+                            <img src="https://i.pinimg.com/736x/c1/79/5d/c1795d6f66c2d34a7a2cecdba72b2abe.jpg"
+                                alt="Buffet setup" loading="lazy">
+                            <div class="gallery-item__overlay"><i class="fas fa-expand"></i></div>
+                        </div>
+                        <div class="gallery-item" data-category="food" data-index="4">
+                            <img src="https://d24b2961f839d50577b2.cdn6.editmysite.com/uploads/b/d24b2961f839d50577b2a83ace5756d7798aa3230ae617416e2ac13886a87f25/IG_12.26.2023_658ab65011b637.30717301.jpeg?width=2400&optimize=medium"
+                                alt="Dessert table" loading="lazy">
+                            <div class="gallery-item__overlay"><i class="fas fa-expand"></i></div>
+                        </div>
+                        <div class="gallery-item gallery-item--tall" data-category="weddings" data-index="5">
+                            <img src="https://www.jantadecorators.com/wp-content/uploads/2025/02/Wedding-Flower-Decoration.jpg"
+                                alt="Wedding decoration" loading="lazy">
+                            <div class="gallery-item__overlay"><i class="fas fa-expand"></i></div>
+                        </div>
+                        <div class="gallery-item" data-category="events" data-index="6">
+                            <img src="https://cdn.togetherv.com/pastel-theme-birthday-setup-main_1660808303.webp"
+                                alt="Birthday party" loading="lazy">
+                            <div class="gallery-item__overlay"><i class="fas fa-expand"></i></div>
+                        </div>
+                        <div class="gallery-item gallery-item--wide" data-category="food" data-index="7">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR5I1iaYsalIpPYthXSQqvZjKm8kwKOhEcs-A&s"
+                                alt="Food spread" loading="lazy">
+                            <div class="gallery-item__overlay"><i class="fas fa-expand"></i></div>
+                        </div>
+                        <div class="gallery-item" data-category="setup" data-index="8">
+                            <img src="https://www.babulcaterer.com/wp-content/uploads/2025/01/babul-caterer-premium-live-catering-kolkata.jpg"
+                                alt="Live counter" loading="lazy">
+                            <div class="gallery-item__overlay"><i class="fas fa-expand"></i></div>
+                        </div>
+                        <div class="gallery-item" data-category="weddings" data-index="9">
+                            <img src="https://akshitphotography.com/wp-content/uploads/2023/08/15-1-scaled.jpg"
+                                alt="Wedding couple" loading="lazy">
+                            <div class="gallery-item__overlay"><i class="fas fa-expand"></i></div>
+                        </div>
+                        <div class="gallery-item gallery-item--tall" data-category="setup" data-index="10">
+                            <img src="https://thumbs.dreamstime.com/b/indian-wedding-reception-setup-white-backdrop-floral-decorations-new-delhi-india-elegant-featuring-adorned-450300851.jpg"
+                                alt="Elegant setup" loading="lazy">
+                            <div class="gallery-item__overlay"><i class="fas fa-expand"></i></div>
+                        </div>
+                        <div class="gallery-item" data-category="food" data-index="11">
+                            <img src="https://m.media-amazon.com/images/I/615nzpjmB3L._AC_UF350,350_QL80_.jpg"
+                                alt="Bengali sweets" loading="lazy">
+                            <div class="gallery-item__overlay"><i class="fas fa-expand"></i></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TESTIMONIALS PAGE ==================== -->
+        <section class="page" id="testimonials" data-page="testimonials">
+            <div class="page-hero page-hero--testimonials">
+                <div class="page-hero__bg">
+                    <img src="https://middlebury.coop/wp-content/uploads/2023/04/Indian-Food-Spread.SS_.-Low-Res-1140x641.jpg"
+                        alt="" loading="lazy">
+                    <div class="page-hero__overlay"></div>
+                </div>
+                <div class="page-hero__content">
+                    <div class="section-label section-label--center section-label--light reveal-up">
+                        <span class="section-label__line"></span>
+                        Testimonials
+                        <span class="section-label__line"></span>
+                    </div>
+                    <h1 class="page-hero__title reveal-up">Words From <em>Our Clients</em></h1>
+                    <p class="page-hero__desc reveal-up">Real reviews from real events — the trust we've earned over
+                        1500+ celebrations.</p>
+                </div>
+            </div>
+            <div class="section">
+                <div class="container">
+                    <div class="testimonials-stats reveal-up">
+                        <div class="testimonials-stat">
+                            <span class="testimonials-stat__num" data-count="4.9">0</span><span
+                                class="testimonials-stat__out">/5</span>
+                            <div class="testimonials-stat__stars">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                    class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                            <span>Average Rating</span>
+                        </div>
+                        <div class="testimonials-stat">
+                            <span class="testimonials-stat__num" data-count="350">0</span><span
+                                class="testimonials-stat__suffix">+</span>
+                            <span>Google Reviews</span>
+                        </div>
+                        <div class="testimonials-stat">
+                            <span class="testimonials-stat__num" data-count="98">0</span><span
+                                class="testimonials-stat__suffix">%</span>
+                            <span>Would Recommend</span>
+                        </div>
+                    </div>
+                    <div class="testimonials-grid">
+                        <div class="testimonial-card reveal-up" data-delay="0">
+                            <div class="testimonial-card__stars"><i class="fas fa-star"></i><i
+                                    class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                    class="fas fa-star"></i></div>
+                            <p>"Absolutely the best catering in Bankura! The mutton kosha was legendary, and the
+                                presentation was beyond what we expected. Every single guest complimented the food."</p>
+                            <div class="testimonial-card__author">
+                                <img src="https://picsum.photos/seed/client-a/60/60.jpg" alt="" loading="lazy">
+                                <div><strong>Rajesh & Sunita Dey</strong><span>Wedding Reception, 500 guests</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="testimonial-card reveal-up" data-delay="100">
+                            <div class="testimonial-card__stars"><i class="fas fa-star"></i><i
+                                    class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                    class="fas fa-star"></i></div>
+                            <p>"We hired them for our company's annual day for 300 employees. Professional, punctual,
+                                and the food quality was restaurant-grade. Highly recommended for corporate events."</p>
+                            <div class="testimonial-card__author">
+                                <img src="https://picsum.photos/seed/client-b/60/60.jpg" alt="" loading="lazy">
+                                <div><strong>Sanjay Agarwal</strong><span>HR Manager, Bankura Industries</span></div>
+                            </div>
+                        </div>
+                        <div class="testimonial-card reveal-up" data-delay="200">
+                            <div class="testimonial-card__stars"><i class="fas fa-star"></i><i
+                                    class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                    class="fas fa-star"></i></div>
+                            <p>"The live chaat counter was the highlight of my birthday party! Friends are still talking
+                                about it. The team was so friendly and accommodating. Will definitely book again."</p>
+                            <div class="testimonial-card__author">
+                                <img src="https://picsum.photos/seed/client-c/60/60.jpg" alt="" loading="lazy">
+                                <div><strong>Ananya Ghosh</strong><span>Birthday Party, Bankura</span></div>
+                            </div>
+                        </div>
+                        <div class="testimonial-card reveal-up" data-delay="300">
+                            <div class="testimonial-card__stars"><i class="fas fa-star"></i><i
+                                    class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                    class="fas fa-star"></i></div>
+                            <p>"We had a traditional Bengali spread for our son's annaprashan and it was perfect. The
+                                payesh, luchi-aloo dum, and the entire menu was exactly like home cooking but even
+                                better."</p>
+                            <div class="testimonial-card__author">
+                                <img src="https://picsum.photos/seed/client-d/60/60.jpg" alt="" loading="lazy">
+                                <div><strong>Debasis & Mousumi Banerjee</strong><span>Annaprashan Ceremony</span></div>
+                            </div>
+                        </div>
+                        <div class="testimonial-card reveal-up" data-delay="400">
+                            <div class="testimonial-card__stars"><i class="fas fa-star"></i><i
+                                    class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                    class="fas fa-star-half-stroke"></i></div>
+                            <p>"Used their services for a destination wedding near Bankura. The mobile kitchen setup was
+                                impressive. Food arrived hot, fresh, and on time for 800 guests. Minor delay in dessert
+                                but overall excellent."</p>
+                            <div class="testimonial-card__author">
+                                <img src="https://picsum.photos/seed/client-e/60/60.jpg" alt="" loading="lazy">
+                                <div><strong>Vikram & Priya Singh</strong><span>Destination Wedding, 800 guests</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="testimonial-card reveal-up" data-delay="500">
+                            <div class="testimonial-card__stars"><i class="fas fa-star"></i><i
+                                    class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                    class="fas fa-star"></i></div>
+                            <p>"The mishti pulao and chingri malai curry were out of this world. The Friends Caterer
+                                truly understands the essence of Bengali cuisine. Five stars for taste, hygiene, and
+                                service!"</p>
+                            <div class="testimonial-card__author">
+                                <img src="https://picsum.photos/seed/client-f/60/60.jpg" alt="" loading="lazy">
+                                <div><strong>Kalyan Mukherjee</strong><span>Housewarming Party, 200 guests</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PRICING PAGE ==================== -->
+        <section class="page" id="pricing" data-page="pricing">
+            <div class="page-hero page-hero--pricing">
+                <div class="page-hero__bg">
+                    <img src="https://shef.com/homemade-food/wp-content/uploads/tabletop-spread-of-authentic-indian-food.jpg"
+                        alt="" loading="lazy">
+                    <div class="page-hero__overlay"></div>
+                </div>
+                <div class="page-hero__content">
+                    <div class="section-label section-label--center section-label--light reveal-up">
+                        <span class="section-label__line"></span>
+                        Pricing
+                        <span class="section-label__line"></span>
+                    </div>
+                    <h1 class="page-hero__title reveal-up">Transparent <em>Pricing</em></h1>
+                    <p class="page-hero__desc reveal-up">Choose a package or get a custom quote — no hidden costs, no
+                        surprises.</p>
+                </div>
+            </div>
+            <div class="section">
+                <div class="container">
+                    <div class="pricing-grid">
+                        <div class="pricing-card reveal-up" data-delay="0">
+                            <div class="pricing-card__header">
+                                <span class="pricing-card__label">Silver</span>
+                                <div class="pricing-card__price">
+                                    <span class="pricing-card__currency">₹</span>
+                                    <span class="pricing-card__amount">500</span>
+                                    <span class="pricing-card__per">/plate</span>
+                                </div>
+                                <p class="pricing-card__note">Starting price per person</p>
+                            </div>
+                            <ul class="pricing-card__features">
+                                <li><i class="fas fa-check"></i> 8-10 Item Menu</li>
+                                <li><i class="fas fa-check"></i> Basic Buffet Setup</li>
+                                <li><i class="fas fa-check"></i> Standard Presentation</li>
+                                <li><i class="fas fa-check"></i> Veg or Non-Veg Options</li>
+                                <li><i class="fas fa-check"></i> Serving Staff Included</li>
+                                <li class="pricing-card__features--disabled"><i class="fas fa-xmark"></i> Live Counters
+                                </li>
+                                <li class="pricing-card__features--disabled"><i class="fas fa-xmark"></i> Premium Setup
+                                </li>
+                                <li class="pricing-card__features--disabled"><i class="fas fa-xmark"></i> Custom Menu
+                                    Design</li>
+                            </ul>
+                            <a href="#booking" class="btn btn--outline pricing-card__btn magnetic-btn"
+                                data-nav="booking">
+                                <span>Get Quote</span>
+                            </a>
+                        </div>
+                        <div class="pricing-card pricing-card--popular reveal-up" data-delay="100">
+                            <div class="pricing-card__badge">Most Popular</div>
+                            <div class="pricing-card__header">
+                                <span class="pricing-card__label">Gold</span>
+                                <div class="pricing-card__price">
+                                    <span class="pricing-card__currency">₹</span>
+                                    <span class="pricing-card__amount">800</span>
+                                    <span class="pricing-card__per">/plate</span>
+                                </div>
+                                <p class="pricing-card__note">Starting price per person</p>
+                            </div>
+                            <ul class="pricing-card__features">
+                                <li><i class="fas fa-check"></i> 15-18 Item Menu</li>
+                                <li><i class="fas fa-check"></i> Premium Buffet Setup</li>
+                                <li><i class="fas fa-check"></i> Enhanced Presentation</li>
+                                <li><i class="fas fa-check"></i> Both Veg & Non-Veg</li>
+                                <li><i class="fas fa-check"></i> Dedicated Service Team</li>
+                                <li><i class="fas fa-check"></i> 1 Live Counter</li>
+                                <li><i class="fas fa-check"></i> Dessert Station</li>
+                                <li class="pricing-card__features--disabled"><i class="fas fa-xmark"></i> Custom Menu
+                                    Design</li>
+                            </ul>
+                            <a href="#booking" class="btn btn--primary pricing-card__btn magnetic-btn"
+                                data-nav="booking">
+                                <span>Get Quote</span>
+                            </a>
+                        </div>
+                        <div class="pricing-card reveal-up" data-delay="200">
+                            <div class="pricing-card__header">
+                                <span class="pricing-card__label">Platinum</span>
+                                <div class="pricing-card__price">
+                                    <span class="pricing-card__currency">₹</span>
+                                    <span class="pricing-card__amount">1200</span>
+                                    <span class="pricing-card__per">/plate</span>
+                                </div>
+                                <p class="pricing-card__note">Starting price per person</p>
+                            </div>
+                            <ul class="pricing-card__features">
+                                <li><i class="fas fa-check"></i> 25-30 Item Menu</li>
+                                <li><i class="fas fa-check"></i> Luxury Buffet Setup</li>
+                                <li><i class="fas fa-check"></i> Premium Presentation</li>
+                                <li><i class="fas fa-check"></i> Multi-Cuisine Options</li>
+                                <li><i class="fas fa-check"></i> Senior Service Staff</li>
+                                <li><i class="fas fa-check"></i> 2-3 Live Counters</li>
+                                <li><i class="fas fa-check"></i> Premium Dessert Station</li>
+                                <li><i class="fas fa-check"></i> Custom Menu Consultation</li>
+                            </ul>
+                            <a href="#booking" class="btn btn--outline pricing-card__btn magnetic-btn"
+                                data-nav="booking">
+                                <span>Get Quote</span>
+                            </a>
+                        </div>
+                        <div class="pricing-card reveal-up" data-delay="300">
+                            <div class="pricing-card__header">
+                                <span class="pricing-card__label">Royal</span>
+                                <div class="pricing-card__price">
+                                    <span class="pricing-card__currency">₹</span>
+                                    <span class="pricing-card__amount">1800</span>
+                                    <span class="pricing-card__per">/plate</span>
+                                </div>
+                                <p class="pricing-card__note">Starting price per person</p>
+                            </div>
+                            <ul class="pricing-card__features">
+                                <li><i class="fas fa-check"></i> 35-40+ Item Menu</li>
+                                <li><i class="fas fa-check"></i> Royal Theme Setup</li>
+                                <li><i class="fas fa-check"></i> Five-Star Presentation</li>
+                                <li><i class="fas fa-check"></i> Fusion & Specialty Cuisines</li>
+                                <li><i class="fas fa-check"></i> White-Glove Service</li>
+                                <li><i class="fas fa-check"></i> 4-5 Live Counters</li>
+                                <li><i class="fas fa-check"></i> Artisan Dessert Gallery</li>
+                                <li><i class="fas fa-check"></i> Chef's Table Experience</li>
+                            </ul>
+                            <a href="#booking" class="btn btn--outline pricing-card__btn magnetic-btn"
+                                data-nav="booking">
+                                <span>Get Quote</span>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="pricing-note reveal-up">
+                        <p><i class="fas fa-info-circle"></i> All prices are indicative and may vary based on menu
+                            selection, guest count, event location, and specific requirements. GST applicable extra.
+                            Contact us for a detailed customized quote.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== FAQ PAGE ==================== -->
+        <section class="page" id="faq" data-page="faq">
+            <div class="page-hero page-hero--faq">
+                <div class="page-hero__bg">
+                    <img src="https://images.getbento.com/accounts/2aebfb07f632fec93db9d284d7106036/media/images/18078maheshs_kitchen_spread.webp?w=1200&fit=crop&auto=compress,format&cs=origin&crop=focalpoint&fp-x=0.5&fp-y=0.5"
+                        alt="" loading="lazy">
+                    <div class="page-hero__overlay"></div>
+                </div>
+                <div class="page-hero__content">
+                    <div class="section-label section-label--center section-label--light reveal-up">
+                        <span class="section-label__line"></span>
+                        FAQ
+                        <span class="section-label__line"></span>
+                    </div>
+                    <h1 class="page-hero__title reveal-up">Frequently Asked <em>Questions</em></h1>
+                    <p class="page-hero__desc reveal-up">Everything you need to know about our catering services.</p>
+                </div>
+            </div>
+            <div class="section">
+                <div class="container">
+                    <div class="faq-grid">
+                        <div class="faq-category reveal-up">
+                            <h3 class="faq-category__title"><i class="fas fa-calendar-check"></i> Booking & Availability
+                            </h3>
+                            <div class="faq-accordion">
+                                <div class="faq-item">
+                                    <button class="faq-item__question">
+                                        <span>How far in advance should I book?</span>
+                                        <i class="fas fa-plus"></i>
+                                    </button>
+                                    <div class="faq-item__answer">
+                                        <p>We recommend booking at least 15-30 days in advance for regular events and
+                                            2-3 months ahead for weddings during peak season (November-February).
+                                            However, we try our best to accommodate last-minute requests based on
+                                            availability.</p>
+                                    </div>
+                                </div>
+                                <div class="faq-item">
+                                    <button class="faq-item__question">
+                                        <span>How can I book your services?</span>
+                                        <i class="fas fa-plus"></i>
+                                    </button>
+                                    <div class="faq-item__answer">
+                                        <p>You can book through our online booking form, call us directly, or message us
+                                            on WhatsApp at 9876543210. We'll schedule a consultation to discuss your
+                                            requirements in detail.</p>
+                                    </div>
+                                </div>
+                                <div class="faq-item">
+                                    <button class="faq-item__question">
+                                        <span>Do you require an advance payment?</span>
+                                        <i class="fas fa-plus"></i>
+                                    </button>
+                                    <div class="faq-item__answer">
+                                        <p>Yes, we require a 40% advance at the time of booking confirmation. The
+                                            remaining 60% is due 3 days before the event. We accept UPI, bank transfer,
+                                            and cash payments.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="faq-category reveal-up" data-delay="100">
+                            <h3 class="faq-category__title"><i class="fas fa-utensils"></i> Menu & Food</h3>
+                            <div class="faq-accordion">
+                                <div class="faq-item">
+                                    <button class="faq-item__question">
+                                        <span>Can I customize the menu?</span>
+                                        <i class="fas fa-plus"></i>
+                                    </button>
+                                    <div class="faq-item__answer">
+                                        <p>Absolutely! All our menus are fully customizable. You can mix and match from
+                                            our extensive recipe library, request specific dishes, or work with our head
+                                            chef to create something entirely new. We also offer a pre-event tasting
+                                            session.</p>
+                                    </div>
+                                </div>
+                                <div class="faq-item">
+                                    <button class="faq-item__question">
+                                        <span>Do you cater to dietary restrictions?</span>
+                                        <i class="fas fa-plus"></i>
+                                    </button>
+                                    <div class="faq-item__answer">
+                                        <p>Yes, we accommodate vegetarian, vegan, Jain, gluten-free, nut-free, and other
+                                            dietary requirements. Please inform us at the time of booking so we can plan
+                                            accordingly.</p>
+                                    </div>
+                                </div>
+                                <div class="faq-item">
+                                    <button class="faq-item__question">
+                                        <span>What cuisines do you offer?</span>
+                                        <i class="fas fa-plus"></i>
+                                    </button>
+                                    <div class="faq-item__answer">
+                                        <p>Our primary expertise is Bengali cuisine, but we also offer North Indian,
+                                            South Indian, Chinese, Continental, and fusion menus. We can create
+                                            multi-cuisine spreads that cater to diverse palates.</p>
+                                    </div>
+                                </div>
+                                <div class="faq-item">
+                                    <button class="faq-item__question">
+                                        <span>Do you provide a tasting session?</span>
+                                        <i class="fas fa-plus"></i>
+                                    </button>
+                                    <div class="faq-item__answer">
+                                        <p>Yes, for Gold package and above, we include a complimentary tasting session
+                                            for up to 4 people where you can sample and finalize your menu selections.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="faq-category reveal-up" data-delay="200">
+                            <h3 class="faq-category__title"><i class="fas fa-truck"></i> Logistics & Service</h3>
+                            <div class="faq-accordion">
+                                <div class="faq-item">
+                                    <button class="faq-item__question">
+                                        <span>What areas do you serve?</span>
+                                        <i class="fas fa-plus"></i>
+                                    </button>
+                                    <div class="faq-item__answer">
+                                        <p>We are based in Bankura and serve all of West Bengal including Durgapur,
+                                            Asansol, Purulia, Bardhaman, Midnapore, and surrounding areas. For
+                                            destination events outside West Bengal, additional logistics charges apply.
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="faq-item">
+                                    <button class="faq-item__question">
+                                        <span>Do you provide serving staff and setup?</span>
+                                        <i class="fas fa-plus"></i>
+                                    </button>
+                                    <div class="faq-item__answer">
+                                        <p>Yes, all packages include serving staff, buffet setup with linens, chafing
+                                            dishes, and basic decor. Premium packages include enhanced setups with
+                                            florals, signage, and themed presentations.</p>
+                                    </div>
+                                </div>
+                                <div class="faq-item">
+                                    <button class="faq-item__question">
+                                        <span>What happens if there's extra food wastage?</span>
+                                        <i class="fas fa-plus"></i>
+                                    </button>
+                                    <div class="faq-item__answer">
+                                        <p>We typically prepare 5-10% extra to ensure no guest goes hungry. Any surplus
+                                            food can be packed for the host's family or, upon request, we can arrange to
+                                            distribute it to local shelters and community kitchens.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== CONTACT PAGE ==================== -->
+        <section class="page" id="contact" data-page="contact">
+            <div class="page-hero page-hero--contact">
+                <div class="page-hero__bg">
+                    <img src="https://www.kitchenherald.com/wp-content/uploads/2023/03/Best-Corporate-Catering-Service.jpg"
+                        alt="" loading="lazy">
+                    <div class="page-hero__overlay"></div>
+                </div>
+                <div class="page-hero__content">
+                    <div class="section-label section-label--center section-label--light reveal-up">
+                        <span class="section-label__line"></span>
+                        Contact Us
+                        <span class="section-label__line"></span>
+                    </div>
+                    <h1 class="page-hero__title reveal-up">Let's <em>Connect</em></h1>
+                    <p class="page-hero__desc reveal-up">Reach out to us for inquiries, quotes, or just to say hello.
+                    </p>
+                </div>
+            </div>
+            <div class="section">
+                <div class="container">
+                    <div class="contact-grid">
+                        <div class="contact-info reveal-left">
+                            <div class="contact-info-card">
+                                <div class="contact-info-card__icon"><i class="fas fa-location-dot"></i></div>
+                                <h3>Visit Us</h3>
+                                <p>The Friends Caterer<br>Bankura, West Bengal<br>India - 722101</p>
+                            </div>
+                            <div class="contact-info-card">
+                                <div class="contact-info-card__icon"><i class="fas fa-phone"></i></div>
+                                <h3>Call Us</h3>
+                                <p><a href="tel:+919876543210">+91 98765 43210</a></p>
+                                <p class="contact-info-card__sub">Mon - Sat: 9 AM - 8 PM</p>
+                            </div>
+                            <div class="contact-info-card">
+                                <div class="contact-info-card__icon"><i class="fab fa-whatsapp"></i></div>
+                                <h3>WhatsApp</h3>
+                                <p><a href="https://wa.me/919876543210" target="_blank" rel="noopener">+91 98765
+                                        43210</a></p>
+                                <p class="contact-info-card__sub">Quick responses within 30 mins</p>
+                            </div>
+                            <div class="contact-info-card">
+                                <div class="contact-info-card__icon"><i class="fas fa-envelope"></i></div>
+                                <h3>Email</h3>
+                                <p><a href="mailto:info@thefriendscaterer.com">info@thefriendscaterer.com</a></p>
+                                <p class="contact-info-card__sub">We reply within 24 hours</p>
+                            </div>
+                            <div class="contact-socials">
+                                <a href="#" class="contact-social" aria-label="Facebook"><i
+                                        class="fab fa-facebook-f"></i></a>
+                                <a href="#" class="contact-social" aria-label="Instagram"><i
+                                        class="fab fa-instagram"></i></a>
+                                <a href="#" class="contact-social" aria-label="YouTube"><i
+                                        class="fab fa-youtube"></i></a>
+                                <a href="#" class="contact-social" aria-label="Google"><i class="fab fa-google"></i></a>
+                            </div>
+                        </div>
+                        <div class="contact-form-wrap reveal-right">
+                            <h2 class="section-title">Send Us a <em>Message</em></h2>
+                            <form class="contact-form" id="contactForm">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="contactName">Full Name *</label>
+                                        <input type="text" id="contactName" name="name" required
+                                            placeholder="Your name">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="contactPhone">Phone *</label>
+                                        <input type="tel" id="contactPhone" name="phone" required
+                                            placeholder="Your phone number">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="contactEmail">Email</label>
+                                    <input type="email" id="contactEmail" name="email" placeholder="Your email address">
+                                </div>
+                                <div class="form-group">
+                                    <label for="contactSubject">Subject</label>
+                                    <select id="contactSubject" name="subject">
+                                        <option value="">Select a subject</option>
+                                        <option value="general">General Inquiry</option>
+                                        <option value="quote">Request a Quote</option>
+                                        <option value="menu">Menu Related</option>
+                                        <option value="feedback">Feedback</option>
+                                        <option value="complaint">Complaint</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="contactMessage">Message *</label>
+                                    <textarea id="contactMessage" name="message" rows="5" required
+                                        placeholder="Tell us about your requirements..."></textarea>
+                                </div>
+                                <button type="submit" class="btn btn--primary">
+                                    <span>Send Message</span>
+                                    <i class="fas fa-paper-plane"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="contact-map reveal-up">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3657.1976684894977!2d87.0736351!3d23.2412237!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39f7a53bc537b367%3A0x34a2b834abc2fe8b!2sThe%20Friends%20Caterer!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+                            width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade" title="The Friends Caterer Location"></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== BOOKING PAGE ==================== -->
+        <section class="page" id="booking" data-page="booking">
+            <div class="page-hero page-hero--booking">
+                <div class="page-hero__bg">
+                    <img src="https://akm-img-a-in.tosshub.com/sites/rd/resources/201906/dpps_93894794_1559678266_684x384.jpeg"
+                        alt="" loading="lazy">
+                    <div class="page-hero__overlay"></div>
+                </div>
+                <div class="page-hero__content">
+                    <div class="section-label section-label--center section-label--light reveal-up">
+                        <span class="section-label__line"></span>
+                        Book Now
+                        <span class="section-label__line"></span>
+                    </div>
+                    <h1 class="page-hero__title reveal-up">Book Your <em>Event</em></h1>
+                    <p class="page-hero__desc reveal-up">Fill in the details below and we'll get back to you with a
+                        customized proposal.</p>
+                </div>
+            </div>
+            <div class="section">
+                <div class="container container--narrow">
+                    <div class="booking-form-wrap reveal-up">
+                        <div class="booking-form-header">
+                            <i class="fas fa-clipboard-list"></i>
+                            <h2>Catering Booking Form</h2>
+                            <p>Complete all details to receive a personalized quote via WhatsApp.</p>
+                        </div>
+                        <form class="booking-form" id="bookingForm">
+                            <div class="booking-form__section">
+                                <h3 class="booking-form__section-title"><span class="booking-form__section-num">1</span>
+                                    Personal Information</h3>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="bookName">Full Name *</label>
+                                        <input type="text" id="bookName" name="name" required
+                                            placeholder="Enter your full name">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="bookPhone">Phone Number *</label>
+                                        <input type="tel" id="bookPhone" name="phone" required
+                                            placeholder="10-digit mobile number">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="bookEmail">Email Address</label>
+                                    <input type="email" id="bookEmail" name="email" placeholder="your@email.com">
+                                </div>
+                            </div>
+
+                            <div class="booking-form__section">
+                                <h3 class="booking-form__section-title"><span class="booking-form__section-num">2</span>
+                                    Event Details</h3>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="bookEventType">Event Type *</label>
+                                        <select id="bookEventType" name="eventType" required>
+                                            <option value="">Select event type</option>
+                                            <option value="Wedding Reception">Wedding Reception</option>
+                                            <option value="Gaye Holud (Haldi)">Gaye Holud (Haldi)</option>
+                                            <option value="Birthday Party">Birthday Party</option>
+                                            <option value="Anniversary">Anniversary</option>
+                                            <option value="Corporate Event">Corporate Event</option>
+                                            <option value="Housewarming">Housewarming (Griha Pravesh)</option>
+                                            <option value="Puja / Religious Ceremony">Puja / Religious Ceremony</option>
+                                            <option value="Annaprashan">Annaprashan</option>
+                                            <option value="Seminar / Conference">Seminar / Conference</option>
+                                            <option value="Other">Other</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="bookGuests">Expected Guests *</label>
+                                        <select id="bookGuests" name="guests" required>
+                                            <option value="">Select range</option>
+                                            <option value="Below 50">Below 50</option>
+                                            <option value="50 - 100">50 - 100</option>
+                                            <option value="100 - 200">100 - 200</option>
+                                            <option value="200 - 500">200 - 500</option>
+                                            <option value="500 - 1000">500 - 1000</option>
+                                            <option value="1000 - 2000">1000 - 2000</option>
+                                            <option value="2000+">2000+</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="bookDate">Event Date *</label>
+                                        <input type="date" id="bookDate" name="date" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="bookTime">Event Time *</label>
+                                        <input type="time" id="bookTime" name="time" required>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="booking-form__section">
+                                <h3 class="booking-form__section-title"><span class="booking-form__section-num">3</span>
+                                    Menu Preferences</h3>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="bookMealType">Meal Type *</label>
+                                        <select id="bookMealType" name="mealType" required>
+                                            <option value="">Select meal type</option>
+                                            <option value="Pure Vegetarian">Pure Vegetarian</option>
+                                            <option value="Non-Vegetarian">Non-Vegetarian</option>
+                                            <option value="Both Veg & Non-Veg">Both Veg & Non-Veg</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="bookCuisine">Cuisine Preference *</label>
+                                        <select id="bookCuisine" name="cuisine" required>
+                                            <option value="">Select cuisine</option>
+                                            <option value="Bengali Traditional">Bengali Traditional</option>
+                                            <option value="North Indian">North Indian</option>
+                                            <option value="South Indian">South Indian</option>
+                                            <option value="Chinese">Chinese</option>
+                                            <option value="Continental">Continental</option>
+                                            <option value="Multi-Cuisine">Multi-Cuisine</option>
+                                            <option value="Custom / Fusion">Custom / Fusion</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="bookServiceType">Service Type *</label>
+                                        <select id="bookServiceType" name="serviceType" required>
+                                            <option value="">Select service type</option>
+                                            <option value="Buffet">Buffet</option>
+                                            <option value="Plated">Plated (Sit-Down)</option>
+                                            <option value="Family Style">Family Style</option>
+                                            <option value="Box Meals">Box Meals</option>
+                                            <option value="Live Counters Only">Live Counters Only</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="bookPackage">Preferred Package</label>
+                                        <select id="bookPackage" name="package">
+                                            <option value="">Select package</option>
+                                            <option value="Silver (₹500/plate)">Silver (₹500/plate)</option>
+                                            <option value="Gold (₹800/plate)">Gold (₹800/plate)</option>
+                                            <option value="Platinum (₹1200/plate)">Platinum (₹1200/plate)</option>
+                                            <option value="Royal (₹1800/plate)">Royal (₹1800/plate)</option>
+                                            <option value="Custom Budget">Custom Budget</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="bookLiveCounters">Live Counters Required</label>
+                                    <div class="form-checkboxes">
+                                        <label class="form-checkbox">
+                                            <input type="checkbox" name="liveCounters" value="Chaat Counter"> Chaat
+                                            Counter
+                                        </label>
+                                        <label class="form-checkbox">
+                                            <input type="checkbox" name="liveCounters" value="Tandoor Counter"> Tandoor
+                                            Counter
+                                        </label>
+                                        <label class="form-checkbox">
+                                            <input type="checkbox" name="liveCounters" value="Dosa Counter"> Dosa
+                                            Counter
+                                        </label>
+                                        <label class="form-checkbox">
+                                            <input type="checkbox" name="liveCounters" value="Biryani Counter"> Biryani
+                                            Counter
+                                        </label>
+                                        <label class="form-checkbox">
+                                            <input type="checkbox" name="liveCounters" value="Dessert Station"> Dessert
+                                            Station
+                                        </label>
+                                        <label class="form-checkbox">
+                                            <input type="checkbox" name="liveCounters" value="Juice Bar"> Juice Bar
+                                        </label>
+                                        <label class="form-checkbox">
+                                            <input type="checkbox" name="liveCounters" value="None"> None
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="booking-form__section">
+                                <h3 class="booking-form__section-title"><span class="booking-form__section-num">4</span>
+                                    Venue & Logistics</h3>
+                                <div class="form-group">
+                                    <label for="bookVenue">Venue Name / Address *</label>
+                                    <input type="text" id="bookVenue" name="venue" required
+                                        placeholder="Full venue name and address">
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="bookCity">City / Location *</label>
+                                        <input type="text" id="bookCity" name="city" required
+                                            placeholder="e.g. Bankura, Durgapur">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="bookSetup">Setup Type</label>
+                                        <select id="bookSetup" name="setup">
+                                            <option value="">Select setup type</option>
+                                            <option value="Indoor">Indoor</option>
+                                            <option value="Outdoor">Outdoor</option>
+                                            <option value="Both Indoor & Outdoor">Both Indoor & Outdoor</option>
+                                            <option value="Open Ground / Farmhouse">Open Ground / Farmhouse</option>
+                                            <option value="Not Decided Yet">Not Decided Yet</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="bookKitchenAccess">Kitchen Access at Venue?</label>
+                                    <select id="bookKitchenAccess" name="kitchenAccess">
+                                        <option value="">Select</option>
+                                        <option value="Yes - Full Kitchen Available">Yes - Full Kitchen Available
+                                        </option>
+                                        <option value="Yes - Basic Kitchen">Yes - Basic Kitchen</option>
+                                        <option value="No - Need Mobile Kitchen">No - Need Mobile Kitchen</option>
+                                        <option value="Not Sure">Not Sure</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="booking-form__section">
+                                <h3 class="booking-form__section-title"><span class="booking-form__section-num">5</span>
+                                    Special Requirements</h3>
+                                <div class="form-group">
+                                    <label for="bookDietary">Dietary Restrictions</label>
+                                    <div class="form-checkboxes">
+                                        <label class="form-checkbox">
+                                            <input type="checkbox" name="dietary" value="Jain Food"> Jain Food
+                                        </label>
+                                        <label class="form-checkbox">
+                                            <input type="checkbox" name="dietary" value="Vegan"> Vegan
+                                        </label>
+                                        <label class="form-checkbox">
+                                            <input type="checkbox" name="dietary" value="Gluten-Free"> Gluten-Free
+                                        </label>
+                                        <label class="form-checkbox">
+                                            <input type="checkbox" name="dietary" value="Nut-Free"> Nut-Free
+                                        </label>
+                                        <label class="form-checkbox">
+                                            <input type="checkbox" name="dietary" value="No Onion-Garlic"> No
+                                            Onion-Garlic
+                                        </label>
+                                        <label class="form-checkbox">
+                                            <input type="checkbox" name="dietary" value="None"> None
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="bookBudget">Approximate Budget (Total)</label>
+                                    <select id="bookBudget" name="budget">
+                                        <option value="">Select budget range</option>
+                                        <option value="Below ₹25,000">Below ₹25,000</option>
+                                        <option value="₹25,000 - ₹50,000">₹25,000 - ₹50,000</option>
+                                        <option value="₹50,000 - ₹1,00,000">₹50,000 - ₹1,00,000</option>
+                                        <option value="₹1,00,000 - ₹2,50,000">₹1,00,000 - ₹2,50,000</option>
+                                        <option value="₹2,50,000 - ₹5,00,000">₹2,50,000 - ₹5,00,000</option>
+                                        <option value="₹5,00,000 - ₹10,00,000">₹5,00,000 - ₹10,00,000</option>
+                                        <option value="Above ₹10,00,000">Above ₹10,00,000</option>
+                                        <option value="Not Sure / Need Quote">Not Sure / Need Quote</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="bookSpecialNotes">Special Notes / Additional Requirements</label>
+                                    <textarea id="bookSpecialNotes" name="specialNotes" rows="4"
+                                        placeholder="Any specific dishes, themes, decorations, or special arrangements you'd like..."></textarea>
+                                </div>
+                            </div>
+
+                            <div class="booking-form__submit">
+                                <button type="submit" class="btn btn--primary btn--large btn--whatsapp">
+                                    <i class="fab fa-whatsapp"></i>
+                                    <span>Submit & Send via WhatsApp</span>
+                                </button>
+                                <p class="booking-form__disclaimer">By submitting, you agree to our <a href="#privacy"
+                                        data-nav="privacy">Privacy Policy</a> and <a href="#terms"
+                                        data-nav="terms">Terms of Service</a>. Your data will be shared via WhatsApp for
+                                    quote purposes only.</p>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PRIVACY POLICY PAGE ==================== -->
+        <section class="page" id="privacy" data-page="privacy">
+            <div class="page-hero page-hero--privacy">
+                <div class="page-hero__bg">
+                    <img src="https://picsum.photos/seed/privacy-abstract/1920/800.jpg" alt="" loading="lazy">
+                    <div class="page-hero__overlay"></div>
+                </div>
+                <div class="page-hero__content">
+                    <div class="section-label section-label--center section-label--light reveal-up">
+                        <span class="section-label__line"></span>
+                        Legal
+                        <span class="section-label__line"></span>
+                    </div>
+                    <h1 class="page-hero__title reveal-up">Privacy <em>Policy</em></h1>
+                    <p class="page-hero__desc reveal-up">How we collect, use, and protect your personal information.</p>
+                </div>
+            </div>
+            <div class="section">
+                <div class="container container--narrow">
+                    <div class="legal-content reveal-up">
+                        <p class="legal-content__updated">Last Updated: January 1, 2025</p>
+                        <h2>1. Introduction</h2>
+                        <p>The Friends Caterer ("we", "us", or "our") is committed to protecting the privacy of our
+                            clients and website visitors. This Privacy Policy explains how we collect, use, disclose,
+                            and safeguard your information when you visit our website or use our catering services.</p>
+
+                        <h2>2. Information We Collect</h2>
+                        <h3>2.1 Personal Information</h3>
+                        <p>When you submit a booking form, contact form, or communicate with us, we may collect: full
+                            name, phone number, email address, event details (date, type, guest count, venue), menu
+                            preferences, dietary requirements, and budget information.</p>
+                        <h3>2.2 Automatically Collected Information</h3>
+                        <p>When you visit our website, we may automatically collect: IP address, browser type and
+                            version, operating system, pages visited, time and date of visit, and referring URL. This
+                            data is collected through cookies and similar technologies.</p>
+
+                        <h2>3. How We Use Your Information</h2>
+                        <p>We use the collected information to: process and respond to your booking inquiries, provide
+                            and improve our catering services, communicate with you about your event, send
+                            service-related notifications, improve our website and user experience, comply with legal
+                            obligations, and prevent fraudulent activities.</p>
+
+                        <h2>4. Information Sharing</h2>
+                        <p>We do not sell, trade, or rent your personal information to third parties. We may share your
+                            information with: service providers who assist in our operations (payment processors,
+                            hosting services), when required by law or legal process, to protect our rights, safety, or
+                            property, and with your explicit consent.</p>
+
+                        <h2>5. WhatsApp Data Sharing</h2>
+                        <p>When you submit our booking form, the information is formatted and sent to our WhatsApp
+                            number (9876543210 for quick processing. By submitting the form, you consent to this data
+                            being transmitted via WhatsApp's servers. Please review WhatsApp's privacy policy for their
+                            data handling practices.</p>
+                        <h2>6. Data Security</h2>
+                        <p>We implement appropriate technical and organizational measures to protect your personal
+                            information against unauthorized access, alteration, disclosure, or destruction. However, no
+                            method of transmission over the Internet is 100% secure.</p>
+
+                        <h2>7. Data Retention</h2>
+                        <p>We retain your personal information for as long as necessary to fulfill the purposes outlined
+                            in this policy, typically for a period of 3 years from your last interaction with us, unless
+                            a longer retention period is required by law.</p>
+
+                        <h2>8. Your Rights</h2>
+                        <p>You have the right to: access your personal information, request correction of inaccurate
+                            data, request deletion of your data (subject to legal obligations), withdraw consent at any
+                            time, and lodge a complaint with the relevant data protection authority.</p>
+
+                        <h2>9. Cookies</h2>
+                        <p>Our website uses cookies to enhance your browsing experience. You can control cookie settings
+                            through your browser preferences. Disabling cookies may affect certain website
+                            functionalities.</p>
+
+                        <h2>10. Children's Privacy</h2>
+                        <p>Our services are not directed to individuals under the age of 18. We do not knowingly collect
+                            personal information from children without parental consent.</p>
+
+                        <h2>11. Changes to This Policy</h2>
+                        <p>We may update this Privacy Policy from time to time. Changes will be posted on this page with
+                            an updated "Last Updated" date.</p>
+
+                        <h2>12. Contact Us</h2>
+                        <p>For any privacy-related inquiries, contact us at: <a
+                                href="mailto:info@thefriendscaterer.com">info@thefriendscaterer.com</a> or call <a
+                                href="tel:+919876543210">+91 98765 43210</a>.</p>
+                    </div>
+                </div>
+            </div>
+
+
+
+
+
+
+
+
+
+
+
+            Legal
+
+
+            Terms of Service
+
+            The terms and conditions governing the use of our services.
+
+
+
+
+
+            Last Updated: January 1, 2025
+            1. Acceptance of Terms
+
+            By accessing our website or engaging our catering services, you agree to be bound by these Terms of Service.
+            If you do not agree with any part of these terms, please do not use our services.
+
+            <h2>2. Service Description</h2>
+            <p>The Friends Caterer provides food catering services including but not limited to: wedding catering,
+                corporate event catering, private party catering, and related food services in Bankura, West Bengal, and
+                surrounding areas.</p>
+
+            <h2>3. Booking & Confirmation</h2>
+            <p>All bookings are confirmed only upon receipt of the advance payment. A booking confirmation with detailed
+                terms will be provided via email or WhatsApp. Verbal confirmations without advance payment are not
+                considered binding.</p>
+
+            <h2>4. Payment Terms</h2>
+            <p>Standard payment structure: 40% advance at booking, 60% due 3 days before the event. For events above
+                ₹5,00,000, a split payment schedule may be agreed upon. Payments can be made via UPI, bank transfer, or
+                cash. GST will be charged as applicable.</p>
+
+            <h2>5. Cancellation Policy</h2>
+            <p>Cancellations made 30+ days before the event: 80% advance refund. Cancellations made 15-29 days before:
+                50% advance refund. Cancellations made 7-14 days before: 25% advance refund. Cancellations made less
+                than 7 days before: No refund. All cancellations must be communicated in writing.</p>
+
+            <h2>6. Guest Count Changes</h2>
+            <p>Any increase in guest count must be communicated at least 72 hours before the event and will be billed
+                additionally. Reduction in guest count communicated less than 48 hours before the event may not be
+                eligible for refund of the difference.</p>
+
+            <h2>7. Menu Changes</h2>
+            <p>Menu modifications can be requested up to 7 days before the event, subject to availability. Last-minute
+                changes may not be accommodated. We reserve the right to substitute ingredients of equal or higher
+                quality due to market availability.</p>
+
+            <h2>8. Food Quality & Safety</h2>
+            <p>We maintain FSSAI certification and follow strict hygiene protocols. All food is prepared in our
+                certified kitchen or mobile kitchen setup. While we take utmost care, we are not liable for food
+                allergies — clients must communicate all dietary restrictions in advance.</p>
+
+            <h2>9. Venue & Setup</h2>
+            <p>The client is responsible for providing access to the venue at least 4 hours before the event for setup.
+                If the venue lacks kitchen facilities, mobile kitchen charges will apply. The client must ensure
+                adequate power supply, water, and table space as discussed during planning.</p>
+
+            <h2>10. Force Majeure</h2>
+            <p>We shall not be liable for any failure or delay in performing our obligations due to circumstances beyond
+                our reasonable control, including but not limited to: natural disasters, pandemics, government
+                restrictions, strikes, or transportation disruptions.</p>
+
+            <h2>11. Liability</h2>
+            <p>Our total liability for any claim arising from our services shall not exceed the total amount paid by the
+                client for the specific event. We are not liable for indirect, incidental, or consequential damages.</p>
+
+            <h2>12. Intellectual Property</h2>
+            <p>All content on this website including text, images, logos, and design elements are the property of The
+                Friends Caterer and may not be reproduced without prior written permission.</p>
+
+            <h2>13. Dispute Resolution</h2>
+            <p>Any disputes arising from these terms or our services shall first be attempted to be resolved through
+                amicable discussion. If unresolved, the dispute shall be subject to the jurisdiction of courts in
+                Bankura, West Bengal.</p>
+
+            <h2>14. Amendments</h2>
+            <p>We reserve the right to modify these terms at any time. Continued use of our services after changes
+                constitutes acceptance of the modified terms.</p>
+            </div>
+            </div>
+            </div>
+
+
+
+
+
+
+
+
+
+
+
+            Legal
+
+
+            Refund Policy
+
+            Our transparent policy on cancellations and refunds.
+
+
+
+
+
+            Last Updated: January 1, 2025
+
+            <h2>1. Overview</h2>
+            <p>At The Friends Caterer, we understand that plans can change. This Refund Policy outlines the
+                circumstances under which refunds are provided and the applicable process.</p>
+
+            <h2>2. Cancellation Refund Schedule</h2>
+            <div class="legal-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Cancellation Timeline</th>
+                            <th>Advance Refund</th>
+                            <th>Processing Time</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>30 days or more before event</td>
+                            <td>80% of advance</td>
+                            <td>7-10 business days</td>
+                        </tr>
+                        <tr>
+                            <td>15 to 29 days before event</td>
+                            <td>50% of advance</td>
+                            <td>7-10 business days</td>
+                        </tr>
+                        <tr>
+                            <td>7 to 14 days before event</td>
+                            <td>25% of advance</td>
+                            <td>10-15 business days</td>
+                        </tr>
+                        <tr>
+                            <td>Less than 7 days before event</td>
+                            <td>No refund</td>
+                            <td>N/A</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>3. Refund Method</h2>
+            <p>Refunds will be processed using the same payment method as the original transaction. For cash payments,
+                refunds will be made via bank transfer to the account details provided by the client.</p>
+
+            <h2>4. Partial Services</h2>
+            <p>If we are unable to deliver part of the agreed services due to circumstances within our control, a
+                proportional refund will be offered for the undelivered portion. If the shortfall is due to
+                circumstances beyond our control, we will attempt to provide an equivalent alternative rather than a
+                refund.</p>
+
+            <h2>5. Quality Complaints</h2>
+            <p>If you have a quality concern during the event, please notify our on-site manager immediately so we can
+                address it in real-time. Post-event quality complaints must be raised within 24 hours with supporting
+                evidence (photos/videos). Valid complaints will be addressed through appropriate remediation or partial
+                refund at our discretion.</p>
+
+            <h2>6. Non-Refundable Items</h2>
+            <p>The following are non-refundable: customization charges, special ingredient sourcing costs, travel and
+                logistics charges for outstation events, and tasting session fees (if availed separately).</p>
+
+            <h2>7. How to Request a Refund</h2>
+            <p>To initiate a refund request: Send an email to <a
+                    href="mailto:info@thefriendscaterer.com">info@thefriendscaterer.com</a> or message on WhatsApp at <a
+                    href="https://wa.me/919876543210">9876543210</a> with your booking details and reason for
+                cancellation. Include your booking reference (if any), full name, event date, and payment details.</p>
+
+            <h2>8. Processing</h2>
+            <p>All refund requests are reviewed within 3 business days. Approved refunds are processed within the
+                timelines mentioned above. You will receive confirmation via email or WhatsApp once the refund is
+                initiated.</p>
+            </div>
+            </div>
+            </div>
+
+
+
+
+
+
+
+
+
+
+
+            Legal
+
+
+            Disclaimer
+
+            Important disclosures regarding our website and services.
+
+
+
+
+
+            Last Updated: January 1, 2025
+
+            <h2>1. General Disclaimer</h2>
+            <p>The information provided on this website is for general informational purposes only. While we strive to
+                keep the information accurate and up-to-date, The Friends Caterer makes no representations or warranties
+                of any kind, express or implied, about the completeness, accuracy, reliability, suitability, or
+                availability of the website or the information, products, services, or related graphics contained on the
+                website.</p>
+
+            <h2>2. Pricing Disclaimer</h2>
+            <p>All prices displayed on this website are indicative starting prices and may vary based on actual menu
+                selections, guest count, event location, seasonal ingredient costs, and specific customization requests.
+                Final pricing will be provided in a formal quotation after consultation. Prices are exclusive of GST
+                unless stated otherwise.</p>
+
+            <h2>3. Menu Disclaimer</h2>
+            <p>The menu items shown on this website represent our offerings and may be subject to seasonal availability.
+                Actual dishes served may vary slightly in presentation. We reserve the right to substitute ingredients
+                of equal or superior quality based on market availability without prior notice.</p>
+
+            <h2>4. Image Disclaimer</h2>
+            <p>Images used on this website are for illustrative purposes and may not exactly represent the actual
+                output. Actual food presentation, setup, and styling may differ based on event requirements, venue
+                conditions, and package selected.</p>
+
+            <h2>5. Third-Party Links</h2>
+            <p>Our website may contain links to third-party websites (Google Maps, WhatsApp, social media platforms).
+                These links are provided for convenience only. We have no control over the content, privacy policies, or
+                practices of third-party sites and accept no responsibility for them.</p>
+
+            <h2>6. Allergen Disclaimer</h2>
+            <p>Our kitchen handles multiple ingredients including dairy, nuts, gluten, shellfish, and other allergens.
+                While we take precautions to prevent cross-contamination, we cannot guarantee an allergen-free
+                environment. Clients with severe allergies must communicate requirements clearly at the time of booking.
+            </p>
+
+            <h2>7. Limitation of Liability</h2>
+            <p>In no event shall The Friends Caterer be liable for any loss or damage including without limitation,
+                indirect or consequential loss or damage, or any loss or damage whatsoever arising from loss of data or
+                profits arising out of, or in connection with, the use of this website.</p>
+            </div>
+            </div>
+            </div>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer">
+        <div class="footer__top">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-col footer-col--brand">
+                        <div class="footer__logo">
+                            <span class="footer__logo-main">The Friends</span>
+                            <span class="footer__logo-sub">Caterer</span>
+                        </div>
+                        <p class="footer__desc">Bankura's most trusted catering service — crafting culinary memories
+                            since 2012. Authentic Bengali flavors with world-class presentation.</p>
+                        <div class="footer__socials">
+                            <a href="#" class="footer__social" aria-label="Facebook"><i
+                                    class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="footer__social" aria-label="Instagram"><i
+                                    class="fab fa-instagram"></i></a>
+                            <a href="#" class="footer__social" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                            <a href="#" class="footer__social" aria-label="Google"><i class="fab fa-google"></i></a>
+                            <a href="#" class="footer__social" aria-label="Pinterest"><i
+                                    class="fab fa-pinterest-p"></i></a>
+                        </div>
+                    </div>
+                    <div class="footer-col">
+                        <h4 class="footer-col__title">Quick Links</h4>
+                        <ul class="footer-links">
+                            <li><a href="#home" data-nav="home">Home</a></li>
+                            <li><a href="#about" data-nav="about">About Us</a></li>
+                            <li><a href="#services" data-nav="services">Services</a></li>
+                            <li><a href="#menu" data-nav="menu">Menu</a></li>
+                            <li><a href="#gallery" data-nav="gallery">Gallery</a></li>
+                            <li><a href="#pricing" data-nav="pricing">Pricing</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4 class="footer-col__title">Our Services</h4>
+                        <ul class="footer-links">
+                            <li><a href="#wedding" data-nav="wedding">Wedding Catering</a></li>
+                            <li><a href="#corporate" data-nav="corporate">Corporate Events</a></li>
+                            <li><a href="#parties" data-nav="parties">Private Parties</a></li>
+                            <li><a href="#booking" data-nav="booking">Book Now</a></li>
+                            <li><a href="#faq" data-nav="faq">FAQ</a></li>
+                            <li><a href="#testimonials" data-nav="testimonials">Reviews</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4 class="footer-col__title">Contact Info</h4>
+                        <ul class="footer-contact">
+                            <li>
+                                <i class="fas fa-location-dot"></i>
+                                <span>The Friends Caterer, Bankura, West Bengal - 722101</span>
+                            </li>
+                            <li>
+                                <i class="fas fa-phone"></i>
+                                <a href="tel:+919876543210">+91 98765 43210</a>
+                            </li>
+                            <li>
+                                <i class="fab fa-whatsapp"></i>
+                                <a href="https://wa.me/919876543210" target="_blank" rel="noopener">+91 98765 43210</a>
+                            </li>
+                            <li>
+                                <i class="fas fa-envelope"></i>
+                                <a href="mailto:info@thefriendscaterer.com">info@thefriendscaterer.com</a>
+                            </li>
+                            <li>
+                                <i class="fas fa-clock"></i>
+                                <span>Mon - Sat: 9 AM - 8 PM</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer__awards">
+            <div class="container">
+                <div class="footer__awards-track">
+                    <div class="footer__award"><i class="fas fa-certificate"></i> FSSAI Certified</div>
+                    <div class="footer__award"><i class="fas fa-star"></i> 4.9 Google Rating</div>
+                    <div class="footer__award"><i class="fas fa-award"></i> Best Caterer 2024</div>
+                    <div class="footer__award"><i class="fas fa-shield-halved"></i> Hygiene Verified</div>
+                    <div class="footer__award"><i class="fas fa-users"></i> 1500+ Events</div>
+                    <div class="footer__award"><i class="fas fa-heart"></i> Trusted by Families</div>
+                    <div class="footer__award"><i class="fas fa-certificate"></i> FSSAI Certified</div>
+                    <div class="footer__award"><i class="fas fa-star"></i> 4.9 Google Rating</div>
+                    <div class="footer__award"><i class="fas fa-award"></i> Best Caterer 2024</div>
+                    <div class="footer__award"><i class="fas fa-shield-halved"></i> Hygiene Verified</div>
+                    <div class="footer__award"><i class="fas fa-users"></i> 1500+ Events</div>
+                    <div class="footer__award"><i class="fas fa-heart"></i> Trusted by Families</div>
+                </div>
+            </div>
+        </div>
+        <div class="footer__bottom">
+            <div class="container">
+                <div class="footer__bottom-inner">
+                    <p>&copy; 2025 The Friends Caterer. All rights reserved.</p>
+                    <div class="footer__legal">
+                        <a href="#privacy" data-nav="privacy">Privacy Policy</a>
+                        <a href="#terms" data-nav="terms">Terms of Service</a>
+                        <a href="#refund" data-nav="refund">Refund Policy</a>
+                        <a href="#disclaimer" data-nav="disclaimer">Disclaimer</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
